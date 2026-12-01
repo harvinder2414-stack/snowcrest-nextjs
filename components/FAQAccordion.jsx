@@ -1,9 +1,10 @@
 import { faqs } from "@/lib/faqs";
 
-export default function FAQAccordion() {
+// items: optional custom list (used on the family / couple / group pages).
+export default function FAQAccordion({ items = faqs }) {
   return (
     <div className="faq-list">
-      {faqs.map((item, i) => (
+      {items.map((item, i) => (
         <details key={item.question} className="faq-item" {...(i === 0 ? { open: true } : {})}>
           <summary>
             <span>{item.question}</span>

@@ -1,17 +1,20 @@
 import { rooms } from "@/lib/rooms";
 import { getAllPosts } from "@/lib/posts";
 
-// Next.js serves this at /sitemap.xml automatically. Keep SITE_URL in sync
-// with the one in app/layout.js — update both the day this goes live on
-// its final domain.
-const SITE_URL = "https://www.snowcresthotels.com";
+// Next.js serves this at /sitemap.xml automatically. SITE_URL is in lib/config.js.
+import { SITE_URL } from "@/lib/config";
 
 export default function sitemap() {
   const staticRoutes = [
     { path: "", priority: 1.0, changeFrequency: "weekly" },
     { path: "/luxe-vista", priority: 0.9, changeFrequency: "monthly" },
     { path: "/rooms", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/gallery", priority: 0.7, changeFrequency: "monthly" },
     { path: "/offers", priority: 0.8, changeFrequency: "weekly" },
+    { path: "/family-stay", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/couple-stay", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/group-stay", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/dalhousie-khajjiar-faq", priority: 0.7, changeFrequency: "monthly" },
     { path: "/about", priority: 0.6, changeFrequency: "monthly" },
     { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
     { path: "/contact", priority: 0.8, changeFrequency: "monthly" },

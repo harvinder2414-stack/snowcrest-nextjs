@@ -415,12 +415,36 @@ p {
 }
 
 .hero--photo {
-  background-image: linear-gradient(100deg, rgba(43, 32, 24, 0.82) 0%, rgba(43, 32, 24, 0.56) 38%, rgba(43, 32, 24, 0.14) 62%, rgba(43, 32, 24, 0.02) 100%),
-    linear-gradient(180deg, rgba(43, 32, 24, 0) 78%, rgba(43, 32, 24, 0.45) 100%),
-    url("/images/hotel-exterior.webp");
-  background-size: cover, cover, cover;
-  background-position: left top, center 38%, center 38%;
-  background-repeat: no-repeat, no-repeat, no-repeat;
+  background: var(--night);
+}
+
+/* hero photo is a real image (next/image, priority) under two overlays */
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-media-img {
+  object-fit: cover;
+  object-position: center 38%;
+}
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, rgba(43, 32, 24, 0.82) 0%, rgba(43, 32, 24, 0.56) 38%, rgba(43, 32, 24, 0.14) 62%, rgba(43, 32, 24, 0.02) 100%),
+    linear-gradient(180deg, rgba(43, 32, 24, 0) 78%, rgba(43, 32, 24, 0.45) 100%);
+}
+@media (max-width: 700px) {
+  /* text spans the full width on phones, so darken more evenly */
+  .hero-media::after {
+    background: linear-gradient(180deg, rgba(43, 32, 24, 0.38) 0%, rgba(43, 32, 24, 0.62) 55%, rgba(43, 32, 24, 0.8) 100%);
+  }
+}
+.hero > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-grid {
@@ -747,6 +771,7 @@ p {
 }
 
 .split-art {
+  position: relative;
   aspect-ratio: 4 / 3;
   border-radius: 3px;
   overflow: hidden;
@@ -799,6 +824,7 @@ p {
 }
 
 .room-art {
+  position: relative;
   aspect-ratio: 4 / 3;
   border-radius: 3px;
   overflow: hidden;
@@ -937,6 +963,7 @@ p {
 }
 
 .related-room-art {
+  position: relative;
   aspect-ratio: 4 / 3;
   border-radius: 3px;
   overflow: hidden;
@@ -1084,7 +1111,8 @@ p {
   font-size: 0.9rem;
 }
 
-.post-row h3 {
+.post-row h3,
+.post-row h2 {
   font-size: 1.4rem;
   margin-bottom: 0.5rem;
 }
@@ -1555,4 +1583,433 @@ p {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--mist-soft);
+}
+
+/* ============================================================
+   ADDED: call / WhatsApp / booking actions, stay pages, blog
+   extras and the team blog form
+   ============================================================ */
+
+/* ---------- desktop "Call" link in the navbar ---------- */
+.nav-call {
+  display: none;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nav-call:hover {
+  color: var(--copper-deep);
+}
+@media (min-width: 1080px) {
+  .nav-call {
+    display: inline-flex;
+  }
+}
+
+/* ---------- mobile bottom action bar (Call / WhatsApp / Book) ---------- */
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+  background: var(--night);
+  box-shadow: 0 -6px 18px rgba(20, 14, 8, 0.25);
+}
+.action-bar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border: 1px solid rgba(244, 239, 228, 0.35);
+  border-radius: 2px;
+  color: #f4efe4;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.action-bar-btn--wa {
+  border-color: var(--spruce);
+  color: #dfeccf;
+}
+.action-bar-btn--book {
+  background: var(--copper);
+  border-color: var(--copper);
+  color: #fff8ee;
+}
+@media (max-width: 639px) {
+  body {
+    padding-bottom: 4.5rem;
+  }
+  .sticky-book {
+    display: none;
+  }
+}
+@media (min-width: 640px) {
+  .action-bar {
+    display: none;
+  }
+}
+
+/* ---------- homepage: stay your way cards ---------- */
+.stay-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 760px) {
+  .stay-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.stay-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--linen-soft);
+  border: 1px solid rgba(150, 99, 31, 0.2);
+  border-top: 3px solid var(--gold-line);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stay-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(43, 32, 24, 0.12);
+}
+.stay-card p {
+  color: var(--ink-soft);
+  margin: 0;
+}
+.stay-card .text-link {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stay-card,
+  .stay-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---------- blog extras ---------- */
+.post-meta {
+  font-size: 0.85rem;
+  color: var(--copper-deep);
+  margin-top: 0.25rem;
+}
+.post-share {
+  max-width: 42rem;
+  margin: 2.5rem auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  color: var(--ink-soft);
+}
+.post-cta {
+  max-width: 42rem;
+  margin: 2.5rem auto 0;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--linen);
+  border: 1px solid rgba(150, 99, 31, 0.25);
+}
+.post-cta h2 {
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+.post-cta p {
+  color: var(--ink-soft);
+  margin: 0 auto;
+  max-width: 30rem;
+}
+.post-related {
+  max-width: 42rem;
+  margin: 2.5rem auto 0;
+}
+.post-related h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+.post-related ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.post-related li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(43, 32, 24, 0.12);
+}
+.post-related a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.post-related a:hover {
+  color: var(--copper-deep);
+}
+.post-related span {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.post-body ul,
+.post-body ol {
+  margin: 0 0 1.1rem 1.25rem;
+}
+.post-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- team blog form (/admin/blog) ---------- */
+.admin-hint {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin: 0 0 1rem;
+}
+.admin-hint code {
+  background: rgba(43, 32, 24, 0.07);
+  padding: 0.05rem 0.3rem;
+  border-radius: 2px;
+}
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.admin-preview {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid rgba(43, 32, 24, 0.15);
+}
+.field textarea {
+  resize: vertical;
+}
+
+
+/* ============================================================
+   ADDED — SEO / conversion pass
+   ============================================================ */
+
+/* skip link (keyboard users) */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 100;
+  background: var(--copper);
+  color: #fff8ee;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+:where(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--gold-line);
+  outline-offset: 3px;
+}
+
+/* breadcrumbs (sit at the top of the dark page hero) */
+.breadcrumbs ol {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+}
+.breadcrumbs li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+  opacity: 0.5;
+}
+.breadcrumbs a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.breadcrumbs a:hover {
+  border-bottom-color: currentColor;
+}
+.breadcrumbs--dark {
+  color: var(--mist-soft);
+}
+.breadcrumbs--dark [aria-current] {
+  color: var(--mist);
+}
+
+.heading-link {
+  color: inherit;
+  text-decoration: none;
+}
+.heading-link:hover {
+  color: var(--copper-deep);
+}
+.room-art-link {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+/* room detail gallery: one lead photo, then a grid of the rest */
+.room-gallery-lead {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -12px rgba(43, 32, 24, 0.25);
+}
+.room-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+.room-gallery-grid figure {
+  position: relative;
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* "at a glance" facts — a definition list answer engines can read */
+.facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid rgba(43, 32, 24, 0.14);
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.4fr) 1fr;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(43, 32, 24, 0.14);
+}
+.facts dt {
+  font-weight: 600;
+}
+.facts dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.facts a {
+  color: inherit;
+}
+@media (min-width: 900px) {
+  .facts {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+}
+
+/* nearby distances table */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.75rem 0.5rem 0.75rem 0;
+  border-bottom: 1px solid rgba(43, 32, 24, 0.14);
+  vertical-align: top;
+}
+.data-table th[scope="col"] {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* gallery page */
+.gallery-group + .gallery-group {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+.gallery-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.gallery-group-head h2 {
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  margin: 0;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+@media (min-width: 860px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.gallery-grid figure {
+  margin: 0;
+}
+.gallery-grid .gallery-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.gallery-grid figcaption {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-top: 0.4rem;
+  line-height: 1.4;
+}
+
+/* "where to stay" box at the end of travel guides */
+.stay-box {
+  margin-top: 3rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: var(--linen);
+  border-left: 3px solid var(--copper);
+}
+.stay-box h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+.stay-box ul {
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+}
+.stay-box li {
+  margin: 0.35rem 0;
+}
+
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.25rem;
 }

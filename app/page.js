@@ -5,9 +5,14 @@ import AmenityIcon from "@/components/AmenityIcon";
 import HeroBookBar from "@/components/HeroBookBar";
 import FAQAccordion from "@/components/FAQAccordion";
 import StarRating from "@/components/StarRating";
+import ContactActions from "@/components/ContactActions";
 import { rooms } from "@/lib/rooms";
 import { getAllPosts } from "@/lib/posts";
 import { faqs } from "@/lib/faqs";
+import { photos } from "@/lib/photos";
+import { faqSchema } from "@/lib/schema";
+import Photo from "@/components/Photo";
+import JsonLd from "@/components/JsonLd";
 import { BOOKING_ENGINE_URL } from "@/lib/config";
 
 export const metadata = {
@@ -17,22 +22,10 @@ export const metadata = {
   alternates: { canonical: "/" },
 };
 
-// FAQPage structured data — lets search engines and AI assistants surface
-// these Q&As directly (rich results, "People also ask", AI Overviews).
-// Sourced from the same faqs array the visible accordion renders, so the
-// two can never drift out of sync.
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
-    },
-  })),
-};
+// FAQPage markup for the hotel FAQs. This is the only page where these
+// questions are marked up (Google: mark up a repeated Q&A once per site).
+// Built from the same faqs array the visible accordion renders.
+const homeFaqSchema = faqSchema(faqs);
 
 export default function HomePage() {
   // All four categories (incl. Duplex Room) are shown in the homepage rooms section.
@@ -41,13 +34,15 @@ export default function HomePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <JsonLd data={homeFaqSchema} />
 
       {/* ---------- HERO ---------- */}
       <section className="hero hero--photo">
+        {/* Real <img> (not a CSS background) so the browser finds it early,
+            gets a right-sized AVIF/WebP, and it counts as a fast LCP. */}
+        <div className="hero-media">
+          <Photo photo={photos.exterior} sizes="100vw" priority className="hero-media-img" />
+        </div>
         <div className="container">
           <div className="hero-grid hero-grid--single">
             <div>
@@ -58,9 +53,14 @@ export default function HomePage() {
               </p>
               <ul className="hero-highlights">
                 <li>Mountain views</li>
-                <li>Private balconies</li>
+                <li>Private balcony rooms</li>
                 <li>27 rooms</li>
               </ul>
+              <ContactActions
+                dark
+                track="home_hero"
+                message="Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest."
+              />
             </div>
           </div>
         </div>
@@ -93,6 +93,37 @@ export default function HomePage() {
               <strong>7km</strong>
               <span>To Mall Road</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- STAY YOUR WAY ---------- */}
+      <section className="section section--linen">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Stay your way</p>
+            <h2>Families, couples and groups, all welcome</h2>
+            <p>Pick the kind of trip you are planning and see what suits it best.</p>
+          </div>
+          <div className="stay-grid">
+            <Link href="/family-stay" className="stay-card">
+              <AmenityIcon name="bed" />
+              <h3>Family stay</h3>
+              <p>Family Suite and two-level Duplex Rooms for four or more, with an in-house restaurant.</p>
+              <span className="text-link">Family stays →</span>
+            </Link>
+            <Link href="/couple-stay" className="stay-card">
+              <AmenityIcon name="mountain" />
+              <h3>Couple stay</h3>
+              <p>Mountain-facing rooms and a King Room with a private balcony.</p>
+              <span className="text-link">Couple stays →</span>
+            </Link>
+            <Link href="/group-stay" className="stay-card">
+              <AmenityIcon name="fire" />
+              <h3>Friends &amp; groups</h3>
+              <p>27 rooms, bonfire arrangements and DJ &amp; music setups for celebrations.</p>
+              <span className="text-link">Group stays →</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -135,7 +166,7 @@ export default function HomePage() {
           </div>
 
           <div style={{ textAlign: "center", marginTop: "3rem" }}>
-            <a href={BOOKING_ENGINE_URL} target="_blank" rel="noopener noreferrer" className="btn btn--copper">
+            <a href={BOOKING_ENGINE_URL} target="_blank" rel="noopener noreferrer" className="btn btn--copper" data-track="home_why_direct">
               Check Availability
             </a>
           </div>
@@ -178,12 +209,15 @@ export default function HomePage() {
               </div>
               <div className="hero-actions" style={{ marginTop: "1.75rem" }}>
                 <Link href="/luxe-vista" className="text-link">
-                  About Luxe Vista →
+                  Location: Banikhet, near Dalhousie &amp; Khajjiar →
+                </Link>
+                <Link href="/gallery" className="text-link">
+                  See the photo gallery →
                 </Link>
               </div>
             </div>
             <div className="split-art">
-              <img className="photo" src="/images/valley-views.webp" alt="Valley views from Luxe Vista" loading="lazy" />
+              <Photo photo={photos.balconyView} />
             </div>
           </div>
         </div>
@@ -201,20 +235,34 @@ export default function HomePage() {
           {featuredRooms.map((room, i) => (
             <div key={room.slug} className={`room-row ${i % 2 === 1 ? "room-row--reverse" : ""}`}>
               <div className="room-art">
-                <RoomVisual room={room} tone={["dusk", "copper", "spruce"][i % 3]} seed={i + 3} />
+                <Link href={`/rooms/${room.slug}`} aria-label={`${room.name} room details`} className="room-art-link">
+                  <RoomVisual room={room} tone={["dusk", "copper", "spruce"][i % 3]} seed={i + 3} />
+                </Link>
               </div>
               <div className="room-info">
                 <p className="tagline">{room.tagline}</p>
-                <h3>{room.name}</h3>
+                <h3>
+                  <Link href={`/rooms/${room.slug}`} className="heading-link">{room.name}</Link>
+                </h3>
                 <div className="room-meta">
                   <span>{room.view}</span>
                   <span>{room.occupancy}</span>
                 </div>
                 <p className="room-price">{room.priceLabel}</p>
                 <div className="room-actions">
-                  <Link href={`/rooms/${room.slug}`} className="text-link">
-                    View room →
+                  <Link href={`/rooms/${room.slug}`} className="btn btn--outline-ink">
+                    View room &amp; photos
                   </Link>
+                  <a
+                    href={BOOKING_ENGINE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link"
+                    data-track="home_rooms"
+                    data-room={room.slug}
+                  >
+                    Check dates →
+                  </a>
                 </div>
               </div>
             </div>
@@ -318,7 +366,7 @@ export default function HomePage() {
             See what guests have experienced at Luxe Vista, then check
             availability for your dates.
           </p>
-          <a href={BOOKING_ENGINE_URL} target="_blank" rel="noopener noreferrer" className="btn btn--copper">
+          <a href={BOOKING_ENGINE_URL} target="_blank" rel="noopener noreferrer" className="btn btn--copper" data-track="home_reviews">
             Check Availability
           </a>
         </div>
@@ -329,7 +377,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">From the hills</p>
-            <h2>The journal</h2>
+            <h2>Dalhousie travel guide</h2>
             <p>Travel notes on Dalhousie, Khajjiar, and the surrounding hills.</p>
           </div>
 
@@ -359,14 +407,14 @@ export default function HomePage() {
 
           <div style={{ textAlign: "center", marginTop: "3rem" }}>
             <Link href="/blog" className="btn btn--outline-ink">
-              Read the journal
+              All travel guides
             </Link>
           </div>
         </div>
       </section>
 
       {/* ---------- FAQ ---------- */}
-      <section className="section section--linen-soft">
+      <section className="section section--linen-soft" id="faq">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">Questions</p>
@@ -374,6 +422,11 @@ export default function HomePage() {
             <p>Straight answers about location, rooms, rates, and getting here.</p>
           </div>
           <FAQAccordion />
+          <p style={{ textAlign: "center", marginTop: "2rem" }}>
+            <Link href="/dalhousie-khajjiar-faq" className="text-link">
+              More: Dalhousie &amp; Khajjiar travel FAQs →
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -389,14 +442,12 @@ export default function HomePage() {
             availability online, or send us your dates on WhatsApp and
             we&apos;ll confirm the same day.
           </p>
-          <div className="hero-actions" style={{ justifyContent: "center" }}>
-            <a href={BOOKING_ENGINE_URL} target="_blank" rel="noopener noreferrer" className="btn btn--copper">
-              Check Availability
-            </a>
-            <Link href="/contact" className="btn btn--outline-night">
-              Book on WhatsApp
-            </Link>
-          </div>
+          <ContactActions
+            dark
+            center
+            track="home_footer"
+            message="Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest."
+          />
         </div>
       </section>
     </>

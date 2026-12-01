@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata = {
   title: "Dalhousie Travel Guide & Journal",
@@ -14,6 +15,7 @@ export default function BlogIndexPage() {
     <>
       <section className="page-hero">
         <div className="container">
+          <Breadcrumbs items={[{ name: "Travel guide", path: "/blog" }]} />
           <p className="eyebrow">From the hills</p>
           <h1>The journal — a Dalhousie travel guide</h1>
           <p>Places to visit, day trips, and practical notes for planning a trip to Dalhousie and the surrounding hills — updated as we go.</p>
@@ -34,12 +36,13 @@ export default function BlogIndexPage() {
                   })}
               </div>
               <div>
-                <h3>
+                <h2>
                   <Link href={`/blog/${post.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
                     {post.title}
                   </Link>
-                </h3>
+                </h2>
                 <p>{post.excerpt}</p>
+                <p className="post-meta">{post.readingMinutes} min read</p>
                 <Link href={`/blog/${post.slug}`} className="text-link" style={{ marginTop: "0.75rem", display: "inline-flex" }}>
                   Read more →
                 </Link>

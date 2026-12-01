@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { rooms } from "@/lib/rooms";
 import { HOTEL_WHATSAPP, HOTEL_EMAIL } from "@/lib/config";
+import { trackEvent } from "@/lib/track";
 
 export default function ContactForm({ initialValues = {} }) {
   const [form, setForm] = useState({
@@ -66,6 +67,7 @@ export default function ContactForm({ initialValues = {} }) {
       "Booking request — Hotel Luxe Vista by Snow Crest"
     )}&body=${encodeURIComponent(summary)}`;
 
+    trackEvent("whatsapp_click", { link_location: "contact_form" });
     window.open(waLink, "_blank", "noopener,noreferrer");
     window.location.href = mailLink;
 

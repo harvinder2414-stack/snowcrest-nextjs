@@ -2,7 +2,11 @@ import { Fraunces, Manrope } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StickyBookBar from "@/components/StickyBookBar";
-import { HOTEL_PHONE_DISPLAY, BOOKING_ENGINE_URL } from "@/lib/config";
+import MobileActionBar from "@/components/MobileActionBar";
+import Analytics from "@/components/Analytics";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/lib/config";
+import { hotelSchema } from "@/lib/schema";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -20,11 +24,8 @@ const manrope = Manrope({
   display: "swap",
 });
 
-// TODO: once this site is live on its final domain, update this to match —
-// it's what search engines and social platforms resolve every relative
-// URL and OG image against. Currently pointed at the property's existing
-// domain; change it the day you cut over.
-const SITE_URL = "https://www.snowcresthotels.com";
+// SITE_URL now lives in lib/config.js (one place for the whole site).
+// Update it there the day the site moves to a different domain.
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,7 +38,14 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
+    "max-image-preview": "large",
   },
+  // Google Search Console: set NEXT_PUBLIC_GSC_VERIFICATION to the code from
+  // the "HTML tag" verification method (only needed if the domain is not
+  // already verified by DNS).
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
+    : {}),
   openGraph: {
     siteName: "Hotel Luxe Vista by Snow Crest",
     type: "website",
@@ -57,93 +65,23 @@ export const metadata = {
   },
 };
 
-// Structured data (schema.org Hotel) — tells search engines this is a real,
-// bookable hotel at a specific address, which is what supports local-search
-// results ("hotel in Dalhousie", "hotel in Banikhet") and a rich map/knowledge
-// panel listing rather than just a blue link.
-//
-// aggregateRating below is sourced from the property's own Google Business
-// Profile (4.5, 93 reviews, confirmed by the owner) — Google's structured
-// data policy requires this to be genuine and verifiable, so update these
-// two numbers periodically as new reviews come in; don't let them go stale
-// for too long or drift from what Google Maps actually shows.
-//
-// TODO: `geo` below uses Banikhet village's published coordinates (a
-// reasonable locality-level signal) — swap in the property's exact pin
-// from Google Business Profile / Google Maps once you have it, for a more
-// precise map listing.
-const hotelSchema = {
-  "@context": "https://schema.org",
-  "@type": "Hotel",
-  name: "Hotel Luxe Vista by Snow Crest",
-  description:
-    "A mountain view hotel in Banikhet, near Dalhousie, Himachal Pradesh, with 27 rooms across four categories.",
-  url: SITE_URL,
-  image: [
-    `${SITE_URL}/images/hotel-exterior.webp`,
-    `${SITE_URL}/images/king-mountain-view-1.avif`,
-    `${SITE_URL}/images/king-room-balcony-1.avif`,
-  ],
-  telephone: HOTEL_PHONE_DISPLAY,
-  priceRange: "₹2,300+",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Banikhet",
-    addressLocality: "Dalhousie",
-    addressRegion: "Himachal Pradesh",
-    postalCode: "176303",
-    addressCountry: "IN",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 32.5456,
-    longitude: 75.9437,
-  },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.5",
-    reviewCount: "93",
-    bestRating: "5",
-  },
-  amenityFeature: [
-    { "@type": "LocationFeatureSpecification", name: "Mountain-facing rooms" },
-    { "@type": "LocationFeatureSpecification", name: "Private balconies (select rooms)" },
-    { "@type": "LocationFeatureSpecification", name: "In-room heating" },
-    { "@type": "LocationFeatureSpecification", name: "Marble bathrooms" },
-    { "@type": "LocationFeatureSpecification", name: "Free parking" },
-  ],
-  sameAs: ["https://www.instagram.com/hotelsnowcrest"],
-  potentialAction: {
-    "@type": "ReserveAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: BOOKING_ENGINE_URL,
-      actionPlatform: [
-        "http://schema.org/DesktopWebPlatform",
-        "http://schema.org/MobileWebPlatform",
-      ],
-    },
-    result: {
-      "@type": "LodgingReservation",
-      name: "Book a room at Hotel Luxe Vista by Snow Crest",
-    },
-  },
-};
+// Hotel structured data now lives in lib/schema.js (one entity, stable @id,
+// shared with blog posts). Edit facts there or in lib/config.js.
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${fraunces.variable} ${manrope.variable}`}>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(hotelSchema) }}
-        />
+        <JsonLd data={hotelSchema} />
       </head>
       <body>
+        <a href="#main" className="skip-link">Skip to content</a>
         <Navbar />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
         <StickyBookBar />
+        <MobileActionBar />
+        <Analytics />
       </body>
     </html>
   );

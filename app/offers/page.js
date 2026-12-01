@@ -1,5 +1,8 @@
-import Link from "next/link";
 import AmenityIcon from "@/components/AmenityIcon";
+import ContactActions from "@/components/ContactActions";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import Photo from "@/components/Photo";
+import { photos } from "@/lib/photos";
 
 export const metadata = {
   title: "Dalhousie Hotel Deals & Offers",
@@ -12,6 +15,7 @@ export default function OffersPage() {
     <>
       <section className="page-hero">
         <div className="container">
+          <Breadcrumbs items={[{ name: "Offers", path: "/offers" }]} />
           <p className="eyebrow">Offers</p>
           <h1>Dalhousie hotel deals &amp; current offers</h1>
           <p>
@@ -39,14 +43,14 @@ export default function OffersPage() {
                 rate the same day, along with any seasonal offer that
                 applies.
               </p>
-              <div className="hero-actions" style={{ marginTop: "1.5rem" }}>
-                <Link href="/contact" className="btn btn--copper">
-                  Message us on WhatsApp
-                </Link>
-              </div>
+              <ContactActions
+                track="offers"
+                bookLabel="Book Direct"
+                message="Hi, I'd like to know the best current rate and offers at Hotel Luxe Vista by Snow Crest. Dates: ___ ."
+              />
             </div>
             <div className="split-art">
-              <img className="photo" src="/images/valley-views.webp" alt="Valley views from Luxe Vista, Banikhet" loading="lazy" />
+              <Photo photo={photos.valleyViews} />
             </div>
           </div>
         </div>
@@ -87,9 +91,12 @@ export default function OffersPage() {
             The simplest way to book a hotel in Dalhousie: message us your
             dates and get a direct answer.
           </p>
-          <Link href="/contact" className="btn btn--copper">
-            Message us on WhatsApp
-          </Link>
+          <ContactActions
+            center
+            track="offers"
+            bookLabel="Book Direct"
+            message="Hi, I'd like to know the best current rate and offers at Hotel Luxe Vista by Snow Crest. Dates: ___ ."
+          />
         </div>
       </section>
     </>

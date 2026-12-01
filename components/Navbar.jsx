@@ -2,16 +2,20 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BOOKING_ENGINE_URL } from "@/lib/config";
+import { BOOKING_ENGINE_URL, TEL_LINK, HOTEL_PHONE_DISPLAY, whatsappLink } from "@/lib/config";
 
+// Header links, in the order a guest decides: rooms → photos → where it is →
+// price → trip planning → contact. "About Us" stays in the mobile menu and
+// footer so the desktop header doesn't wrap next to the Call/Book buttons.
 const LINKS = [
-  { href: "/luxe-vista", label: "Luxe Vista" },
   { href: "/rooms", label: "Rooms" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/luxe-vista", label: "Location" },
   { href: "/offers", label: "Offers" },
-  { href: "/about", label: "About Us" },
-  { href: "/blog", label: "Journal" },
+  { href: "/blog", label: "Travel Guide" },
   { href: "/contact", label: "Contact" },
 ];
+const MOBILE_EXTRA = [{ href: "/about", label: "About Us" }];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -19,7 +23,7 @@ export default function Navbar() {
   return (
     <header className="nav">
       <div className="container">
-        <Link href="/" className="nav-mark">
+        <Link href="/" className="nav-mark" aria-label="Hotel Luxe Vista by Snow Crest, home">
           Luxe Vista
           <span className="nav-mark-byline">by Snow Crest</span>
         </Link>
@@ -33,11 +37,15 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
+          <a href={TEL_LINK} className="nav-call" data-track="navbar">
+            Call {HOTEL_PHONE_DISPLAY}
+          </a>
           <a
             href={BOOKING_ENGINE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn--copper nav-book-btn"
+            data-track="navbar"
           >
             Book Direct
           </a>
@@ -54,11 +62,22 @@ export default function Navbar() {
 
       {open && (
         <nav className="nav-mobile" aria-label="Mobile">
-          {LINKS.map((link) => (
+          {[...LINKS, ...MOBILE_EXTRA].map((link) => (
             <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
               {link.label}
             </Link>
           ))}
+          <a href={TEL_LINK} data-track="mobile_menu">
+            Call {HOTEL_PHONE_DISPLAY}
+          </a>
+          <a
+            href={whatsappLink("Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="mobile_menu"
+          >
+            WhatsApp us
+          </a>
         </nav>
       )}
     </header>

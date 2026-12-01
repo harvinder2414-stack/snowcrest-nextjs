@@ -1,6 +1,10 @@
 import Link from "next/link";
 import RidgeDivider from "@/components/RidgeDivider";
 import AmenityIcon from "@/components/AmenityIcon";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import ContactActions from "@/components/ContactActions";
+import Photo from "@/components/Photo";
+import { photos } from "@/lib/photos";
 
 export const metadata = {
   title: "About Us — Hotel in Dalhousie, Himachal Pradesh",
@@ -13,6 +17,7 @@ export default function AboutPage() {
     <>
       <section className="page-hero">
         <div className="container">
+          <Breadcrumbs items={[{ name: "About us", path: "/about" }]} />
           <p className="eyebrow">About us</p>
           <h1>A hotel in Dalhousie, Himachal Pradesh, built around the view</h1>
           <p>
@@ -42,7 +47,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="split-art">
-              <img className="photo" src="/images/lobby.avif" alt="The lobby at Luxe Vista" loading="lazy" />
+              <Photo photo={photos.lobby} />
             </div>
           </div>
         </div>
@@ -83,9 +88,7 @@ export default function AboutPage() {
       <section className="section section--linen" style={{ textAlign: "center" }}>
         <div className="container">
           <h2 style={{ maxWidth: "28rem", margin: "0 auto 1.5rem" }}>Come see it for yourself</h2>
-          <Link href="/contact" className="btn btn--copper">
-            Message us on WhatsApp
-          </Link>
+          <ContactActions center track="about_footer" />
         </div>
       </section>
     </>

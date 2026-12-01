@@ -1,6 +1,7 @@
 import Link from "next/link";
 import RidgeDivider from "./RidgeDivider";
-import { HOTEL_PHONE_DISPLAY, HOTEL_EMAIL } from "@/lib/config";
+import { rooms } from "@/lib/rooms";
+import { HOTEL_PHONE_DISPLAY, HOTEL_EMAIL, HOTEL_FULL_ADDRESS, TEL_LINK, HOTEL_WHATSAPP_DISPLAY, whatsappLink } from "@/lib/config";
 
 export default function Footer() {
   return (
@@ -23,21 +24,40 @@ export default function Footer() {
           <div>
             <h4>Explore</h4>
             <ul>
-              <li><Link href="/luxe-vista">Luxe Vista</Link></li>
-              <li><Link href="/rooms">Rooms</Link></li>
+              <li><Link href="/luxe-vista">Location &amp; distances</Link></li>
+              <li><Link href="/rooms">Rooms &amp; rates</Link></li>
+              <li><Link href="/gallery">Photo gallery</Link></li>
               <li><Link href="/offers">Offers</Link></li>
               <li><Link href="/about">About Us</Link></li>
-              <li><Link href="/blog">Journal</Link></li>
+              <li><Link href="/blog">Dalhousie travel guide</Link></li>
+              <li><Link href="/dalhousie-khajjiar-faq">Dalhousie &amp; Khajjiar FAQs</Link></li>
+            </ul>
+            <h4 style={{ marginTop: "1.25rem" }}>Rooms</h4>
+            <ul>
+              {rooms.map((r) => (
+                <li key={r.slug}><Link href={`/rooms/${r.slug}`}>{r.name}</Link></li>
+              ))}
+            </ul>
+            <h4 style={{ marginTop: "1.25rem" }}>Stay your way</h4>
+            <ul>
+              <li><Link href="/family-stay">Family stay</Link></li>
+              <li><Link href="/couple-stay">Couple stay</Link></li>
+              <li><Link href="/group-stay">Group &amp; celebrations</Link></li>
             </ul>
           </div>
 
           <div>
             <h4>Visit</h4>
             <ul>
-              <li>Banikhet, Dalhousie</li>
-              <li>Himachal Pradesh, ~6,000 ft</li>
-              <li>{HOTEL_PHONE_DISPLAY}</li>
-              <li>{HOTEL_EMAIL}</li>
+              <li>{HOTEL_FULL_ADDRESS}</li>
+              <li>~6,000 ft, about 7 km from Dalhousie Mall Road</li>
+              <li><a href={TEL_LINK} data-track="footer">Call {HOTEL_PHONE_DISPLAY}</a></li>
+              <li>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" data-track="footer">
+                  WhatsApp {HOTEL_WHATSAPP_DISPLAY}
+                </a>
+              </li>
+              <li><a href={`mailto:${HOTEL_EMAIL}`}>{HOTEL_EMAIL}</a></li>
               <li>
                 <a
                   href="https://www.instagram.com/hotelsnowcrest"

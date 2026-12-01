@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { BOOKING_ENGINE_URL } from "@/lib/config";
+import { trackEvent } from "@/lib/track";
 
 // A full-width booking bar docked to the bottom edge of the hero photo —
 // check-in, check-out, guests, and a single prominent CTA in one row.
@@ -21,6 +22,7 @@ export default function HeroBookBar() {
     if (checkin) params.set("checkin", checkin);
     if (checkout) params.set("checkout", checkout);
     if (guests) params.set("adults", guests);
+    trackEvent("booking_engine_click", { link_location: "hero_bar" });
     const query = params.toString();
     const url = query ? `${BOOKING_ENGINE_URL}?${query}` : BOOKING_ENGINE_URL;
     window.open(url, "_blank", "noopener,noreferrer");

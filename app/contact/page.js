@@ -1,6 +1,17 @@
 import ContactForm from "@/components/ContactForm";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { rooms } from "@/lib/rooms";
-import { HOTEL_WHATSAPP, HOTEL_PHONE_DISPLAY, HOTEL_EMAIL, BOOKING_ENGINE_URL } from "@/lib/config";
+import {
+  DIRECTIONS_URL,
+  GOOGLE_MAPS_URL,
+  HOTEL_WHATSAPP_DISPLAY,
+  HOTEL_PHONE_DISPLAY,
+  HOTEL_EMAIL,
+  HOTEL_FULL_ADDRESS,
+  BOOKING_ENGINE_URL,
+  TEL_LINK,
+  whatsappLink,
+} from "@/lib/config";
 
 export const metadata = {
   title: "Dalhousie Hotel Booking",
@@ -16,6 +27,7 @@ export default function ContactPage({ searchParams }) {
     <>
       <section className="page-hero">
         <div className="container">
+          <Breadcrumbs items={[{ name: "Book & contact", path: "/contact" }]} />
           <p className="eyebrow">Plan your stay</p>
           <h1>Dalhousie hotel booking, direct and simple</h1>
           <p>
@@ -38,6 +50,7 @@ export default function ContactPage({ searchParams }) {
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn--copper"
+            data-track="contact_page_primary"
           >
             Check Availability &amp; Book
           </a>
@@ -65,19 +78,34 @@ export default function ContactPage({ searchParams }) {
                 <div className="contact-method">
                   <div>
                     <strong>WhatsApp</strong>
-                    <span>+91 {HOTEL_WHATSAPP.slice(2, 7)} {HOTEL_WHATSAPP.slice(7)} — fastest response.</span>
+                    <span>
+                      <a href={whatsappLink("Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest.")} target="_blank" rel="noopener noreferrer" data-track="contact_page">
+                        {HOTEL_WHATSAPP_DISPLAY}
+                      </a>{" "}
+                      — fastest response.
+                    </span>
                   </div>
                 </div>
                 <div className="contact-method">
                   <div>
                     <strong>Phone</strong>
-                    <span>{HOTEL_PHONE_DISPLAY}</span>
+                    <span>
+                      <a href={TEL_LINK} data-track="contact_page">{HOTEL_PHONE_DISPLAY}</a>
+                    </span>
                   </div>
                 </div>
                 <div className="contact-method">
                   <div>
                     <strong>Email</strong>
-                    <span>{HOTEL_EMAIL}</span>
+                    <span>
+                      <a href={`mailto:${HOTEL_EMAIL}`}>{HOTEL_EMAIL}</a>
+                    </span>
+                  </div>
+                </div>
+                <div className="contact-method">
+                  <div>
+                    <strong>Address</strong>
+                    <span>{HOTEL_FULL_ADDRESS}</span>
                   </div>
                 </div>
               </div>
@@ -94,7 +122,7 @@ export default function ContactPage({ searchParams }) {
           </div>
           <div className="map-embed">
             <iframe
-              src="https://www.google.com/maps?q=Luxe%20Vista%20by%20Snow%20Crest%2C%20Banikhet%2C%20Dalhousie%2C%20Himachal%20Pradesh%20176303&z=15&output=embed"
+              src="https://www.google.com/maps?q=Luxe%20Vista%20by%20Snow%20Crest%2C%20Banikhet%2C%20Dalhousie%2C%20Himachal%20Pradesh%20176306&z=15&output=embed"
               title="Hotel Luxe Vista by Snow Crest on Google Maps"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -102,7 +130,7 @@ export default function ContactPage({ searchParams }) {
           </div>
           <div className="map-links">
             <a
-              href="https://www.google.com/maps/dir/?api=1&destination=Luxe%20Vista%20by%20Snow%20Crest%2C%20Banikhet%2C%20Dalhousie%2C%20Himachal%20Pradesh%20176303"
+              href={DIRECTIONS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn--outline-ink"
@@ -110,7 +138,7 @@ export default function ContactPage({ searchParams }) {
               Get Directions
             </a>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Luxe%20Vista%20by%20Snow%20Crest%20Banikhet%20Dalhousie"
+              href={GOOGLE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-link"

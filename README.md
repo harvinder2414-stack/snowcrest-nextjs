@@ -1,11 +1,11 @@
 # Luxe Vista by Snow Crest — Next.js Site
 
 Rebuilt on the App Router using the property's real content: real location
-(Banikhet, Dalhousie), real room categories, real WhatsApp/phone/email.
-No stock photography anywhere yet — every visual is a generated ridge-line
-illustration (`components/ScenicArt.jsx`) as a placeholder. Replace these
-with real property photos as soon as you have them (see "Adding real
-photos" below).
+(Banikhet, Dalhousie), real room categories, real WhatsApp/phone/email and
+real property photos (see "Photos" below).
+
+SEO, answer-engine and conversion decisions, the measurement plan and the
+list of facts still to confirm are in `docs/SEO-CONVERSION-PLAN.md`.
 
 ## Local development
 
@@ -31,7 +31,8 @@ npm start
 ## Site structure
 
 - `app/page.js` — homepage
-- `app/luxe-vista/` — property overview page
+- `app/luxe-vista/` — location page (Banikhet, distances, key facts)
+- `app/gallery/` — photo gallery, grouped by room
 - `app/rooms/` — room listing + one dynamic page per category (`app/rooms/[slug]`)
 - `app/offers/` — current offers (message on WhatsApp for the latest rate)
 - `app/about/` — about Snow Crest / Luxe Vista
@@ -44,9 +45,35 @@ npm start
 - `components/RoomVisual.jsx` — picks a room's real photo if one exists, otherwise the right placeholder illustration
 - `components/RidgeDivider.jsx` — the gold skyline divider used between sections
 
-## Adding a new blog post
+## Adding blog posts (two ways)
 
-Create a new file in `content/blog/your-post-slug.md` with this format:
+### Way 1 (easiest): the team page at /admin/blog
+
+Open `https://www.snowcresthotels.com/admin/blog`, type the password, write
+the title, summary and text, and press **Publish**. The post is saved to
+GitHub and Vercel rebuilds the site; it is live in 1-2 minutes. There is also
+a **Preview** button and a **Download .md file** button.
+
+One-time setup (about 10 minutes):
+
+1. GitHub -> your profile photo -> Settings -> Developer settings ->
+   Personal access tokens -> **Fine-grained tokens** -> Generate new token.
+   Repository access: **Only select repositories**, pick this repo.
+   Permissions -> Repository permissions -> **Contents: Read and write**.
+   Copy the token.
+2. Vercel -> your project -> Settings -> Environment Variables. Add:
+   - `ADMIN_PASSWORD` = a long password only the team knows
+   - `GITHUB_TOKEN` = the token from step 1
+   - `GITHUB_REPO` = `yourname/your-repo-name`
+   - `GITHUB_BRANCH` = `main` (only if your branch has a different name)
+3. Vercel -> Deployments -> Redeploy, so the new variables are picked up.
+
+Keep the token and password private. Never put them in the code.
+
+### Way 2: add the file by hand
+
+
+On GitHub, add a file at `content/blog/your-post-slug.md` with this format:
 
 ```
 ---
@@ -69,17 +96,18 @@ this one file. Prices are stored as a display string (`priceLabel`, e.g.
 `"From ₹2,300 / night"`) rather than a number, since not every category has
 a fixed public rate — edit this string per room whenever rates change.
 
-## Adding real photos
+## Photos
 
-1. Add your image files to `public/images/` (create the folder if it
-   doesn't exist)
-2. In any page, replace a `<ScenicArt tone="..." seed={...} />` call with
-   a plain image tag, e.g.:
-   ```jsx
-   <img src="/images/king-mountain-view.jpg" alt="King Mountain View room" />
-   ```
-3. Do this per room / per section as you get real photos — there's no
-   need to replace everything at once.
+All real photos are listed once in `lib/photos.js` with their pixel size and
+alt text. Rooms point at them by key in `lib/rooms.js` (`photos: ["kmv2", ...]`,
+first key = the room's lead photo). Pages render them with
+`components/Photo.jsx` (next/image: right-sized AVIF/WebP, no layout shift).
+
+To add a photo: put the file in `public/images/` with a descriptive name
+(e.g. `family-suite-balcony-view.webp`), add an entry to `lib/photos.js` with
+its width, height and an alt text that describes only what is visible, then
+use its key in a room or in `galleryGroups`. Don't rename existing files:
+their URLs may already be indexed in Google Images.
 
 ## Booking requests
 
@@ -102,3 +130,32 @@ then sends the request via:
 
 Colors, fonts, and spacing all live as CSS custom properties at the top of
 `app/globals.css` — change the values in `:root` to retheme the whole site.
+
+## Tracking calls, WhatsApp and bookings (Google Analytics)
+
+Full measurement plan, GA4 setup and what is still needed for confirmed
+bookings and revenue: **`docs/SEO-CONVERSION-PLAN.md`**.
+
+| Event | When it fires | GA4 |
+|---|---|---|
+| `phone_click` | someone taps a `tel:` call link | Key event |
+| `whatsapp_click` | someone taps a WhatsApp link to the hotel, or sends the WhatsApp booking form | Key event |
+| `booking_engine_click` | someone leaves for the letsbook.me booking engine (booking intent, **not** a booking) | Key event |
+| `booking_cta_click` | an on-site booking step, e.g. "Send an enquiry" | Engagement |
+| `room_view` | a room detail page is opened | Engagement |
+
+Every event carries `link_location` (which button) and, on room buttons,
+`room_slug`. New buttons are tracked automatically as long as they are normal
+links (`tel:`, `wa.me/<hotel number>`, the letsbook.me URL, or `/contact`).
+Add `data-track="where"` and `data-room="slug"` to label them.
+
+## Family, couple and group pages
+
+`/family-stay`, `/couple-stay` and `/group-stay` share one layout
+(`components/StayPage.jsx`). Edit their text in `lib/stays.js`. Only add
+facts that are true: the pages repeat whatever is written there.
+
+## Contact details
+
+Everything lives in `lib/config.js`: calling number, WhatsApp number,
+address, postal code, site URL, booking-engine link. Change it there once.
