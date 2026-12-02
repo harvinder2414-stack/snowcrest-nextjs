@@ -14,11 +14,15 @@ export default function ContactActions({
   track = "cta",
   room,
   showBook = true,
+  desktopOnly = false, // hide on phones (the bottom bar already has Call / WhatsApp / Book)
 }) {
   const outline = dark ? "btn btn--outline-night" : "btn btn--outline-ink";
   const roomAttr = room ? { "data-room": room } : {};
   return (
-    <div className="hero-actions" style={center ? { justifyContent: "center" } : undefined}>
+    <div
+      className={`hero-actions contact-actions${desktopOnly ? " contact-actions--desktop" : ""}`}
+      style={center ? { justifyContent: "center" } : undefined}
+    >
       {showBook && (
         <a href={BOOKING_ENGINE_URL} target="_blank" rel="noopener noreferrer" className="btn btn--copper" data-track={track} {...roomAttr}>
           {bookLabel}

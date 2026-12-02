@@ -50,17 +50,14 @@ export const metadata = {
     siteName: "Hotel Luxe Vista by Snow Crest",
     type: "website",
     locale: "en_IN",
-    url: SITE_URL,
-    title: "Hotel Luxe Vista by Snow Crest | Mountain View Hotel in Dalhousie",
-    description:
-      "Stay at Hotel Luxe Vista by Snow Crest, a mountain view hotel in Banikhet near Dalhousie. Enjoy comfortable rooms, private balconies, mountain views and easy access to Dalhousie and Khajjiar.",
+    // No url/title/description here on purpose: every page inherits this block,
+    // so setting them here would make all pages share the homepage's preview.
+    // Without them, WhatsApp/Facebook fall back to each page's own <title>
+    // and description.
     images: [{ url: "/images/hotel-exterior.webp", width: 1360, height: 908, alt: "Hotel Luxe Vista by Snow Crest, a hotel in Banikhet near Dalhousie" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hotel Luxe Vista by Snow Crest | Mountain View Hotel in Dalhousie",
-    description:
-      "Stay at Hotel Luxe Vista by Snow Crest, a mountain view hotel in Banikhet near Dalhousie. Enjoy comfortable rooms, private balconies, mountain views and easy access to Dalhousie and Khajjiar.",
     images: ["/images/hotel-exterior.webp"],
   },
 };

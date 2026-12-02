@@ -58,6 +58,8 @@ export default function HomePage() {
               </ul>
               <ContactActions
                 dark
+                showBook={false}
+                desktopOnly
                 track="home_hero"
                 message="Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest."
               />

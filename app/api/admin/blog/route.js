@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import crypto from "crypto";
 import { buildPostMarkdown, isValidSlug } from "@/lib/postFormat";
+import { adminConfig, isFullyConfigured, passwordOk, createRepoFile, NOT_CONFIGURED_MESSAGE } from "@/lib/adminGithub";
 
 // Publishes a journal post by saving content/blog/<slug>.md to the GitHub
 // repository. Vercel then rebuilds the site automatically.
@@ -17,31 +17,26 @@ function reply(status, body) {
   return NextResponse.json(body, { status });
 }
 
-// Compares two strings without leaking how many characters matched.
-function safeEqual(a, b) {
-  const ha = crypto.createHash("sha256").update(String(a)).digest();
-  const hb = crypto.createHash("sha256").update(String(b)).digest();
-  return crypto.timingSafeEqual(ha, hb);
+// Lets the admin page show which setup step is missing (never reveals values).
+export async function GET() {
+  const cfg = adminConfig();
+  return reply(200, {
+    ok: true,
+    configured: isFullyConfigured(cfg),
+    missing: {
+      ADMIN_PASSWORD: !cfg.hasPassword,
+      GITHUB_TOKEN: !cfg.hasToken,
+      GITHUB_REPO: !cfg.hasRepo,
+    },
+  });
 }
 
 export async function POST(request) {
-  const adminPassword = process.env.ADMIN_PASSWORD;
-  const token = process.env.GITHUB_TOKEN;
-  const repo = process.env.GITHUB_REPO;
-  const branch = process.env.GITHUB_BRANCH || "main";
-
-  if (!adminPassword || !token || !repo || !/^[\w.-]+\/[\w.-]+$/.test(repo)) {
-    return reply(503, {
-      ok: false,
-      error:
-        "Publishing is not set up yet. Add ADMIN_PASSWORD, GITHUB_TOKEN and GITHUB_REPO in Vercel (steps are in the README), or use 'Download .md file' and upload it to GitHub by hand.",
-    });
+  const cfg = adminConfig();
+  if (!isFullyConfigured(cfg)) {
+    return reply(503, { ok: false, error: NOT_CONFIGURED_MESSAGE });
   }
-
-  const supplied = request.headers.get("x-admin-password") || "";
-  if (!safeEqual(supplied, adminPassword)) {
-    // small delay makes password guessing slow
-    await new Promise((resolve) => setTimeout(resolve, 1200));
+  if (!(await passwordOk(request, cfg))) {
     return reply(401, { ok: false, error: "Wrong password." });
   }
 
@@ -64,47 +59,18 @@ export async function POST(request) {
   if (excerpt.length < 10 || excerpt.length > 300) return reply(400, { ok: false, error: "Summary must be 10-300 characters." });
   if (content.trim().length < 50 || content.length > 100000) return reply(400, { ok: false, error: "Post text is too short or too long." });
 
-  const filePath = `content/blog/${slug}.md`;
-  const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28",
-    "User-Agent": "luxe-vista-blog-admin",
-  };
-
   try {
-    // Never overwrite an existing post by accident.
-    const existing = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers, cache: "no-store" });
-    if (existing.status === 200) {
-      return reply(409, { ok: false, error: "A post with this web address already exists. Please change the slug." });
-    }
-    if (existing.status !== 404) {
-      return reply(502, { ok: false, error: `Could not check GitHub (status ${existing.status}). Check GITHUB_TOKEN, GITHUB_REPO and GITHUB_BRANCH.` });
-    }
-
     const markdown = buildPostMarkdown({ title, date, excerpt, content });
-    const saved = await fetch(apiUrl, {
-      method: "PUT",
-      headers: { ...headers, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: `Add journal post: ${title}`,
-        content: Buffer.from(markdown, "utf8").toString("base64"),
-        branch,
-      }),
-    });
-
-    if (!saved.ok) {
-      let detail = "";
-      try {
-        const data = await saved.json();
-        detail = data && data.message ? ` (${data.message})` : "";
-      } catch {
-        // ignore
-      }
-      return reply(502, { ok: false, error: `GitHub did not accept the post${detail}. Check that the token has "Contents: Read and write" access.` });
+    const result = await createRepoFile(
+      cfg,
+      `content/blog/${slug}.md`,
+      Buffer.from(markdown, "utf8").toString("base64"),
+      `Add journal post: ${title}`
+    );
+    if (!result.ok) {
+      const error = result.status === 409 ? "A post with this web address already exists. Please change the slug." : result.error;
+      return reply(result.status, { ok: false, error });
     }
-
     return reply(200, { ok: true, slug });
   } catch (err) {
     return reply(502, { ok: false, error: "Could not reach GitHub. Please try again." });

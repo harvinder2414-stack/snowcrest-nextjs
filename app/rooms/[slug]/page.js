@@ -49,7 +49,7 @@ export default function RoomDetailPage({ params }) {
 
       <section className="section section--linen-soft">
         <div className="container">
-          <div className="split">
+          <div className="split split--top">
             <div className="split-media">
               <div className="room-gallery-lead">
                 <RoomVisual room={room} tone="dusk" seed={room.slug.length + 5} priority sizes="(min-width: 860px) 50vw, 100vw" />

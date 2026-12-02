@@ -48,9 +48,9 @@ export default function RoomsPage() {
                     <th scope="row">
                       <Link href={`/rooms/${room.slug}`} className="heading-link">{room.name}</Link>
                     </th>
-                    <td>{room.view}</td>
-                    <td>{room.occupancy}</td>
-                    <td>{room.priceLabel}</td>
+                    <td data-label="View">{room.view}</td>
+                    <td data-label="Guests">{room.occupancy}</td>
+                    <td data-label="Rate">{room.priceLabel}</td>
                   </tr>
                 ))}
               </tbody>

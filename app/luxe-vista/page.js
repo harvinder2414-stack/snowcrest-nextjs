@@ -139,9 +139,9 @@ export default function LuxeVistaPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr><th scope="row">Dalhousie Mall Road</th><td>About 7 km</td><td>20–25 minutes</td></tr>
-                    <tr><th scope="row"><Link href="/blog/khajjiar-day-trip-guide">Khajjiar</Link></th><td>20–24 km</td><td>45 minutes to an hour</td></tr>
-                    <tr><th scope="row">Pathankot (nearest railway station)</th><td>Roughly 80 km</td><td>2.5 to 3 hours</td></tr>
+                    <tr><th scope="row">Dalhousie Mall Road</th><td data-label="Distance">About 7 km</td><td data-label="By road">20–25 minutes</td></tr>
+                    <tr><th scope="row"><Link href="/blog/khajjiar-day-trip-guide">Khajjiar</Link></th><td data-label="Distance">20–24 km</td><td data-label="By road">45 minutes to an hour</td></tr>
+                    <tr><th scope="row">Pathankot (nearest railway station)</th><td data-label="Distance">Roughly 80 km</td><td data-label="By road">2.5 to 3 hours</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -159,7 +159,7 @@ export default function LuxeVistaPage() {
 
       {/* ---------- LOCATION Q&A (question headings, short factual answers) ---------- */}
       <section className="section section--linen">
-        <div className="container" style={{ maxWidth: "48rem" }}>
+        <div className="container container--narrow-left">
           <div className="section-head">
             <p className="eyebrow">Location questions</p>
             <h2>Getting here and around</h2>

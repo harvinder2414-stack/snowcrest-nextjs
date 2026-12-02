@@ -70,6 +70,15 @@ One-time setup (about 10 minutes):
 
 Keep the token and password private. Never put them in the code.
 
+The page is at `/admin/blog` (there is also a small "Team login" link at the
+very bottom of the website). If a setup step is missing, the page itself tells
+you which Vercel variable to add.
+
+**Photos in a post:** type the description, click **Add a photo to the post**
+and choose a JPG/PNG/WebP photo. It is shrunk automatically, saved to
+`public/blog/` on GitHub and inserted into the text where your cursor was.
+Add the photos first, then press **Publish**.
+
 ### Way 2: add the file by hand
 
 
@@ -159,3 +168,11 @@ facts that are true: the pages repeat whatever is written there.
 
 Everything lives in `lib/config.js`: calling number, WhatsApp number,
 address, postal code, site URL, booking-engine link. Change it there once.
+
+## Changing a room's main photo
+
+Open `lib/rooms.js`. In each room, the **first** code in its `photos` list is
+the main photo (homepage, /rooms, the room page and the stay pages). Move the
+code you want to the front. `docs/ROOM-PHOTO-CODES.jpg` shows every photo with
+its code. To add a new photo: put the file in `public/images/`, add one line to
+`lib/photos.js` (same format as the others), then use its code in `lib/rooms.js`.
