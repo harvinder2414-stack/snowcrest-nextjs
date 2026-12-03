@@ -2147,3 +2147,636 @@ p {
 .footer-team-link:hover {
   opacity: 1;
 }
+
+/* ============================================================
+   SLEEK REDESIGN (final layer)
+   Cleaner palette, one sans typeface, tighter spacing, soft cards.
+   Everything below overrides earlier rules on purpose — to change the
+   look of the whole site, start with the variables just below.
+   ============================================================ */
+
+:root {
+  --night: #18130f;
+  --night-soft: #241c15;
+  --linen: #faf8f5;          /* page background */
+  --linen-soft: #ffffff;     /* raised sections and cards */
+  --ink: #1d1a16;
+  --ink-soft: #5f574d;
+  --mist: #e9e2d6;
+  --mist-soft: #b9ad99;
+  --copper: #b4691c;
+  --copper-deep: #8f5214;
+  --spruce: #5f7a4e;
+  --gold-line: #e0b25f;
+  --line: #e8e2d8;
+  --line-strong: #d6cdbd;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(29, 26, 22, 0.06), 0 4px 14px rgba(29, 26, 22, 0.05);
+  --font-display: var(--font-body);
+  --content-max: 72rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- rhythm: tighter sections ---------- */
+.section {
+  padding: clamp(1.75rem, 4vw, 3rem) 0;
+}
+.section-head {
+  max-width: 38rem;
+  margin-bottom: clamp(1rem, 2.2vw, 1.5rem);
+}
+.section-head h2 {
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  margin-bottom: 0.5rem;
+}
+.section-head p {
+  font-size: 1rem;
+}
+.section--night {
+  background: var(--night);
+}
+.eyebrow,
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin: 0 0 0.5rem;
+}
+.hero-eyebrow,
+.section--night .eyebrow,
+.page-hero .eyebrow {
+  color: var(--gold-line);
+}
+.ridge-divider {
+  display: none;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  letter-spacing: 0;
+}
+.btn--copper {
+  background: var(--copper);
+  color: #fff;
+}
+.btn--copper:hover {
+  background: var(--copper-deep);
+  box-shadow: 0 6px 16px rgba(143, 82, 20, 0.28);
+}
+.btn--copper:hover,
+.btn--outline-night:hover,
+.btn--outline-ink:hover {
+  transform: none;
+}
+.btn--outline-ink {
+  border-color: var(--line-strong);
+  background: #fff;
+}
+.btn--outline-night {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.text-link {
+  font-size: 0.92rem;
+}
+
+/* ---------- navigation ---------- */
+.nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .container {
+  height: 3.75rem;
+}
+.nav-mark {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.nav-mark-byline {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--copper);
+}
+.nav-links {
+  gap: 1.5rem;
+}
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.nav-links a:hover {
+  color: var(--ink);
+}
+.nav-book-btn {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.84rem;
+  border-radius: var(--radius);
+}
+@media (min-width: 860px) {
+  .nav .container {
+    height: 4rem;
+  }
+  .nav-mark {
+    font-size: 1.15rem;
+  }
+  .nav-book-btn {
+    padding: 0.6rem 1.15rem;
+    font-size: 0.88rem;
+  }
+}
+.nav-toggle {
+  border-radius: var(--radius);
+  border-color: var(--line-strong);
+  font-weight: 600;
+}
+.nav-mobile {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+}
+.nav-mobile a {
+  padding: 0.65rem 0;
+  font-weight: 600;
+  font-size: 0.98rem;
+  border-bottom-color: var(--line);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  min-height: min(58vh, 480px);
+  padding-top: clamp(3rem, 7vw, 4.5rem);
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+  background: var(--night);
+}
+.hero h1 {
+  font-size: clamp(1.7rem, 4.2vw, 2.9rem);
+  line-height: 1.12;
+  max-width: 24ch;
+}
+.hero-sub {
+  margin-top: 0.85rem;
+  font-size: 1rem;
+  max-width: 32rem;
+}
+.hero-grid {
+  gap: 1.5rem;
+}
+.hero-highlights {
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.hero-highlights li,
+.hero-highlights li:first-child {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: rgba(0, 0, 0, 0.18);
+}
+.hero-highlights li + li::before {
+  display: none;
+}
+.hero-actions {
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+@media (max-width: 700px) {
+  .hero {
+    min-height: 0;
+  }
+}
+
+/* booking bar */
+.book-bar-section {
+  background: var(--night-soft);
+  border: 0;
+  padding: 0.8rem 0;
+}
+.hero-bookbar-inner {
+  gap: 0.5rem 0.65rem;
+}
+.field--bar input,
+.field--bar select {
+  border-radius: 8px;
+  border-color: rgba(255, 255, 255, 0.25);
+  padding: 0.5rem 0.6rem;
+}
+.hero-bookbar-price strong {
+  font-size: 1.1rem;
+}
+
+/* stats */
+.stat-strip {
+  background: var(--night);
+  border-bottom: 0;
+}
+.stat-strip-inner {
+  padding: 0.9rem 0;
+  gap: 0.75rem 0.5rem;
+}
+.stat-item strong {
+  font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+}
+.stat-item span {
+  margin-top: 0.1rem;
+  font-size: 0.68rem;
+}
+.stat-item::before {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- inner-page header ---------- */
+.page-hero {
+  padding: clamp(1.5rem, 3.5vw, 2.5rem) 0 clamp(1.5rem, 3.5vw, 2.25rem);
+  background: var(--night);
+}
+.page-hero h1 {
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  max-width: 26ch;
+}
+.page-hero p {
+  font-size: 1rem;
+  margin-top: 0.6rem;
+}
+.breadcrumbs {
+  font-size: 0.78rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- photos & splits ---------- */
+.photo,
+.split-art,
+.room-art,
+.gallery-grid .gallery-frame,
+.room-gallery-lead,
+.related-room-art,
+.map-embed {
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+.split {
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+.split-copy h2 {
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+}
+.split-copy p {
+  font-size: 1rem;
+}
+.split-copy p + p {
+  margin-top: 0.75rem;
+}
+.split-facts {
+  margin-top: 1rem;
+  gap: 1rem;
+}
+.split-fact strong {
+  font-size: 1.35rem;
+}
+
+/* ---------- room rows → compact cards ---------- */
+.room-row {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: 0;
+  margin: 0 0 1rem;
+  gap: 0;
+  align-items: stretch;
+  box-shadow: var(--shadow-sm);
+}
+.room-row .room-art {
+  border-radius: 0;
+}
+.room-row .room-info {
+  padding: 1.1rem 1.15rem 1.25rem;
+}
+@media (min-width: 760px) {
+  .room-row,
+  .room-row.room-row--reverse {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .room-row.room-row--reverse .room-art {
+    order: 0;
+  }
+  .room-row .room-info {
+    padding: 1.4rem 1.6rem;
+    align-self: center;
+  }
+}
+.room-info .tagline {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--copper);
+  margin-bottom: 0.3rem;
+}
+.room-info h3,
+.room-info h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem) !important;
+}
+.room-meta {
+  margin: 0.4rem 0 0.6rem;
+  font-size: 0.82rem;
+}
+.room-price {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--copper-deep);
+}
+.room-actions {
+  margin-top: 0.9rem;
+  gap: 0.75rem 1rem;
+}
+
+/* ---------- amenity / feature cards ---------- */
+.amenity-grid {
+  gap: 0.75rem;
+}
+.amenity {
+  padding: 0.95rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+}
+.section--linen-soft .amenity,
+.section--linen .amenity {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.amenity h3 {
+  font-size: 1rem;
+  margin: 0.4rem 0 0.2rem;
+}
+.amenity p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.amenity-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.stay-grid {
+  gap: 0.75rem;
+}
+.stay-card {
+  padding: 1.1rem 1.15rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  gap: 0.35rem;
+}
+.stay-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(29, 26, 22, 0.1);
+}
+
+.related-rooms {
+  gap: 0.75rem;
+}
+.related-room {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.related-room > div:last-child {
+  padding: 0.8rem 0.95rem 0.95rem;
+}
+
+/* ---------- testimonials, steps, facts, tables ---------- */
+.testimonial-row {
+  gap: 0.75rem;
+}
+.testimonial {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.2rem;
+}
+.testimonial blockquote {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+.steps {
+  gap: 0.75rem;
+}
+.step {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.1rem;
+}
+.facts > div {
+  padding: 0.6rem 0;
+}
+.data-table td,
+.data-table th {
+  padding: 0.6rem 0.5rem;
+  font-size: 0.92rem;
+}
+
+/* ---------- FAQ ---------- */
+.faq-list {
+  max-width: 48rem;
+}
+.faq-item summary {
+  padding: 0.85rem 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.faq-item p {
+  font-size: 0.95rem;
+  padding-bottom: 0.9rem;
+}
+
+/* ---------- blog ---------- */
+.post-row {
+  padding: 1rem 0;
+}
+.post-row h2 {
+  font-size: 1.25rem;
+}
+.post-body {
+  font-size: 1.02rem;
+}
+.post-body h2 {
+  font-size: 1.4rem;
+  margin: 1.6rem 0 0.6rem;
+}
+.post-cta {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.2rem;
+  margin-top: 1.75rem;
+}
+.post-share {
+  margin-top: 1.5rem;
+}
+
+/* ---------- forms ---------- */
+.field input,
+.field select,
+.field textarea {
+  border-radius: 8px;
+}
+.booking-widget {
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- gallery ---------- */
+.gallery-grid {
+  gap: 0.6rem;
+}
+.gallery-group + .gallery-group {
+  margin-top: 1.75rem;
+}
+.gallery-group-head h2 {
+  font-size: 1.25rem;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  padding-top: 2rem;
+  background: var(--night);
+}
+.footer-grid {
+  gap: 1.5rem;
+}
+.footer h4 {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.footer ul {
+  font-size: 0.9rem;
+}
+.footer-bottom {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  font-size: 0.8rem;
+}
+
+/* ---------- floating bars ---------- */
+.action-bar {
+  background: rgba(24, 19, 15, 0.96);
+  backdrop-filter: blur(10px);
+  gap: 0.4rem;
+  padding: 0.5rem 0.6rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+}
+.action-bar-btn {
+  min-height: 2.6rem;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+}
+@media (max-width: 639px) {
+  body {
+    padding-bottom: 3.9rem;
+  }
+}
+.sticky-book-link {
+  border-radius: 999px;
+}
+
+/* feature cards: 3 across on desktop, 2x2 when there are four, 2 on tablets */
+@media (min-width: 600px) {
+  .amenity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .amenity-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .amenity-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* phones: the bottom bar already has Call / WhatsApp / Book, so skip the duplicate buttons in page headers */
+@media (max-width: 699px) {
+  .page-hero .contact-actions {
+    display: none;
+  }
+}
+
+/* tables on phones: name on top, details on one tidy line */
+@media (max-width: 639px) {
+  .data-table tr {
+    padding: 0.7rem 0;
+  }
+  .data-table th[scope="row"] {
+    margin-bottom: 0.1rem;
+  }
+  .data-table td {
+    display: inline;
+    width: auto;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  .data-table td[data-label]::before {
+    content: none;
+  }
+  .data-table td + td::before,
+  .data-table td[data-label] + td[data-label]::before {
+    content: " · ";
+  }
+}
+
+/* phones: shorter room photos so the lists are quicker to scroll */
+@media (max-width: 759px) {
+  .room-row .room-art {
+    aspect-ratio: 16 / 10;
+  }
+}
+/* wide screens: denser gallery */
+@media (min-width: 1100px) {
+  .gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .data-table td[data-label="View"] {
+    display: block;
+  }
+  .data-table td[data-label="Guests"]::before {
+    content: none;
+  }
+}

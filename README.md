@@ -176,3 +176,10 @@ the main photo (homepage, /rooms, the room page and the stay pages). Move the
 code you want to the front. `docs/ROOM-PHOTO-CODES.jpg` shows every photo with
 its code. To add a new photo: put the file in `public/images/`, add one line to
 `lib/photos.js` (same format as the others), then use its code in `lib/rooms.js`.
+
+## Changing the look (colours, spacing, fonts)
+
+The design lives in `app/globals.css`. The last block, "SLEEK REDESIGN", sets
+the colours, one typeface, corner radius and tighter spacing. To retheme the
+whole site, change the variables at the top of that block (`--copper` is the
+button colour, `--night` the dark sections, `--linen` the page background).

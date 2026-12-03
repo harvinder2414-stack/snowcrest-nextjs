@@ -25,7 +25,9 @@ export const metadata = {
 // FAQPage markup for the hotel FAQs. This is the only page where these
 // questions are marked up (Google: mark up a repeated Q&A once per site).
 // Built from the same faqs array the visible accordion renders.
-const homeFaqSchema = faqSchema(faqs);
+// Homepage shows the top questions only; all of them are on /dalhousie-khajjiar-faq
+const homeFaqs = faqs.slice(0, 6);
+const homeFaqSchema = faqSchema(homeFaqs);
 
 export default function HomePage() {
   // All four categories (incl. Duplex Room) are shown in the homepage rooms section.
@@ -423,7 +425,7 @@ export default function HomePage() {
             <h2>Frequently asked questions</h2>
             <p>Straight answers about location, rooms, rates, and getting here.</p>
           </div>
-          <FAQAccordion />
+          <FAQAccordion items={homeFaqs} />
           <p style={{ textAlign: "center", marginTop: "2rem" }}>
             <Link href="/dalhousie-khajjiar-faq" className="text-link">
               More: Dalhousie &amp; Khajjiar travel FAQs →
