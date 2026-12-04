@@ -63,20 +63,20 @@ export default function RoomDetailPage({ params }) {
                   ))}
                 </div>
               )}
-              <p style={{ marginTop: "0.75rem" }}>
+              <p>
                 <Link href={`/gallery#${room.slug}`} className="text-link">
                   See all {room.name} photos →
                 </Link>
               </p>
             </div>
             <div className="split-copy">
-              <div className="room-meta" style={{ marginBottom: "1.25rem" }}>
+              <div className="room-meta">
                 <span>{room.view}</span>
                 <span>{room.occupancy}</span>
               </div>
               <p className="room-price">{room.priceLabel}</p>
 
-              <h2 style={{ fontSize: "1.3rem", marginTop: "1.5rem" }}>In this room</h2>
+              <h2>In this room</h2>
               <ul className="feature-list">
                 {room.features.map((f) => (
                   <li key={f}>{f}</li>
@@ -84,7 +84,7 @@ export default function RoomDetailPage({ params }) {
               </ul>
 
               {/* Primary action: live availability on the booking engine. */}
-              <div className="room-actions" style={{ marginTop: "2rem" }}>
+              <div className="room-actions">
                 <a
                   href={BOOKING_ENGINE_URL}
                   target="_blank"
@@ -104,7 +104,7 @@ export default function RoomDetailPage({ params }) {
                   Send an enquiry →
                 </Link>
               </div>
-              <p style={{ marginTop: "1.25rem", fontSize: "0.95rem", color: "var(--ink-soft)" }}>
+              <p>
                 Questions about this room? Call or WhatsApp and talk to the hotel directly.
               </p>
               <ContactActions
@@ -115,7 +115,7 @@ export default function RoomDetailPage({ params }) {
               />
 
               {room.stays && room.stays.length > 0 && (
-                <p style={{ marginTop: "1.5rem", fontSize: "0.95rem" }}>
+                <p>
                   Good for:{" "}
                   {room.stays.map((s, i) => (
                     <span key={s}>
@@ -136,7 +136,7 @@ export default function RoomDetailPage({ params }) {
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">Compare rooms</p>
-            <h2 style={{ fontSize: "1.6rem" }}>Other rooms at Luxe Vista</h2>
+            <h2>Other rooms at Luxe Vista</h2>
           </div>
           <div className="related-rooms">
             {otherRooms.map((r) => (

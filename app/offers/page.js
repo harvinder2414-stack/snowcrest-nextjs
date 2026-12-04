@@ -2,7 +2,7 @@ import AmenityIcon from "@/components/AmenityIcon";
 import ContactActions from "@/components/ContactActions";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Photo from "@/components/Photo";
-import { photos } from "@/lib/photos";
+import { slot } from "@/lib/imageSlots";
 
 export const metadata = {
   title: "Dalhousie Hotel Deals & Offers",
@@ -50,7 +50,7 @@ export default function OffersPage() {
               />
             </div>
             <div className="split-art">
-              <Photo photo={photos.valleyViews} />
+              <Photo photo={slot("offersIntro")} />
             </div>
           </div>
         </div>
@@ -60,7 +60,7 @@ export default function OffersPage() {
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">What direct booking gets you</p>
-            <h2 style={{ fontSize: "1.6rem" }}>No markup, no middleman</h2>
+            <h2>No markup, no middleman</h2>
           </div>
           <div className="amenity-grid">
             <div className="amenity">
@@ -82,12 +82,12 @@ export default function OffersPage() {
         </div>
       </section>
 
-      <section className="section section--linen-soft" style={{ textAlign: "center" }}>
+      <section className="section section--linen-soft section--cta">
         <div className="container">
-          <h2 style={{ maxWidth: "30rem", margin: "0 auto 1.5rem" }}>
+          <h2>
             Ask us directly for the best current rate
           </h2>
-          <p style={{ color: "var(--ink-soft)", maxWidth: "28rem", margin: "0 auto 2rem" }}>
+          <p>
             The simplest way to book a hotel in Dalhousie: message us your
             dates and get a direct answer.
           </p>

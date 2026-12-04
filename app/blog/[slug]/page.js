@@ -45,8 +45,7 @@ export default function BlogPostPage({ params }) {
                 day: "numeric",
                 year: "numeric",
               })}
-            {" · "}
-            {post.readingMinutes} min read
+            {post.readingMinutes > 1 ? ` · ${post.readingMinutes} min read` : ""}
           </p>
           <h1>{post.title}</h1>
         </div>
@@ -105,7 +104,7 @@ export default function BlogPostPage({ params }) {
             </div>
           )}
 
-          <div style={{ textAlign: "center", marginTop: "3rem" }}>
+          <div className="section-cta">
             <Link href="/blog" className="text-link">
               ← Back to the journal
             </Link>

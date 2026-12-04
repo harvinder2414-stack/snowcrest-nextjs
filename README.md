@@ -177,9 +177,22 @@ code you want to the front. `docs/ROOM-PHOTO-CODES.jpg` shows every photo with
 its code. To add a new photo: put the file in `public/images/`, add one line to
 `lib/photos.js` (same format as the others), then use its code in `lib/rooms.js`.
 
-## Changing the look (colours, spacing, fonts)
+## Design system and changing the look
 
-The design lives in `app/globals.css`. The last block, "SLEEK REDESIGN", sets
-the colours, one typeface, corner radius and tighter spacing. To retheme the
-whole site, change the variables at the top of that block (`--copper` is the
-button colour, `--night` the dark sections, `--linen` the page background).
+`app/globals.css` is one organised stylesheet. Section 1 ("Design tokens") holds
+every colour, font and spacing value: change them there and the whole site
+follows (`--gold` buttons/accents, `--charcoal` dark sections, `--ivory` page
+background, `--section` section spacing).
+
+Reusable pieces: `RoomCard` (rooms), `PostCard` (journal), `CtaBand` (dark
+closing section), `ContactActions` (Book / WhatsApp / Call buttons).
+
+## Photos: where each one is used
+
+- `lib/photos.js` lists every photo (file, size, alt text).
+- `lib/imageSlots.js` says which photo each page section uses (homepage hero,
+  intro, location, offers, about, family/couple/group pages).
+- `lib/rooms.js` chooses each room's photos (first code = main photo).
+
+To swap a photo: change the key in `imageSlots.js` or `rooms.js`. To add a new
+one: put the file in `public/images/`, add one line in `photos.js`, then use its key.

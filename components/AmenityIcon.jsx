@@ -70,6 +70,21 @@ const ICONS = {
       <circle cx="19.5" cy="19" r="2.5" />
     </>
   ),
+  balcony: (
+    <path d="M4 11h20M4 11v11M9.5 11v11M14 11v11M18.5 11v11M24 11v11M3 22h22M7 11V7h14v4" />
+  ),
+  lift: (
+    <>
+      <rect x="6" y="4" width="16" height="20" rx="1.5" />
+      <path d="M14 4v20M10.5 11l-1.5-2-1.5 2M17.5 17l1.5 2 1.5-2" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="14" cy="14" r="9" />
+      <path d="M14 8.5V14l3.5 2" />
+    </>
+  ),
   badge: (
     <>
       <circle cx="14" cy="12" r="8" />

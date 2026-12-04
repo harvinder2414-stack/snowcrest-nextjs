@@ -1,10 +1,9 @@
 import Link from "next/link";
-import RidgeDivider from "@/components/RidgeDivider";
 import AmenityIcon from "@/components/AmenityIcon";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactActions from "@/components/ContactActions";
 import Photo from "@/components/Photo";
-import { photos } from "@/lib/photos";
+import { slot } from "@/lib/imageSlots";
 import { faqs } from "@/lib/faqs";
 import {
   HOTEL_NAME,
@@ -93,7 +92,7 @@ export default function LuxeVistaPage() {
               </div>
             </div>
             <div className="split-art">
-              <Photo photo={photos.balconyView} priority />
+              <Photo photo={slot("locationIntro")} priority />
             </div>
           </div>
         </div>
@@ -151,7 +150,7 @@ export default function LuxeVistaPage() {
               </div>
             </div>
             <div className="split-art">
-              <Photo photo={photos.exterior} />
+              <Photo photo={slot("locationDistances")} />
             </div>
           </div>
         </div>
@@ -165,8 +164,8 @@ export default function LuxeVistaPage() {
             <h2>Getting here and around</h2>
           </div>
           {locationQa.map((item) => (
-            <div key={item.q} style={{ marginBottom: "1.75rem" }}>
-              <h3 style={{ fontSize: "1.2rem", marginBottom: "0.4rem" }}>{item.q}</h3>
+            <div key={item.q} className="qa-item">
+              <h3>{item.q}</h3>
               <p>{item.a}</p>
             </div>
           ))}
@@ -178,8 +177,7 @@ export default function LuxeVistaPage() {
 
       <section className="section section--night">
         <div className="container">
-          <RidgeDivider tone="night" />
-          <div className="section-head" style={{ marginTop: "2.5rem" }}>
+          <div className="section-head">
             <p className="eyebrow">What to expect</p>
             <h2>Real, verified, and on one calendar</h2>
           </div>
@@ -208,10 +206,10 @@ export default function LuxeVistaPage() {
         </div>
       </section>
 
-      <section className="section section--linen" style={{ textAlign: "center" }}>
+      <section className="section section--linen section--cta">
         <div className="container">
-          <h2 style={{ maxWidth: "28rem", margin: "0 auto 1.5rem" }}>See the rooms</h2>
-          <div className="hero-actions" style={{ justifyContent: "center" }}>
+          <h2>See the rooms</h2>
+          <div className="hero-actions contact-actions--center">
             <Link href="/rooms" className="btn btn--outline-ink">
               View rooms &amp; rates
             </Link>

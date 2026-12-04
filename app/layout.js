@@ -1,7 +1,6 @@
 import { Fraunces, Manrope } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import StickyBookBar from "@/components/StickyBookBar";
 import MobileActionBar from "@/components/MobileActionBar";
 import Analytics from "@/components/Analytics";
 import JsonLd from "@/components/JsonLd";
@@ -76,7 +75,6 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
-        <StickyBookBar />
         <MobileActionBar />
         <Analytics />
       </body>

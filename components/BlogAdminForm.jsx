@@ -175,9 +175,9 @@ export default function BlogAdminForm() {
   const missingNames = setup && setup.missing ? Object.keys(setup.missing).filter((k) => setup.missing[k]) : [];
 
   return (
-    <form onSubmit={handlePublish} noValidate style={{ maxWidth: "46rem" }}>
+    <form onSubmit={handlePublish} noValidate className="admin-form">
       {needsSetup && (
-        <div className="form-status form-status--error" style={{ marginBottom: "1.25rem" }}>
+        <div className="form-status form-status--error">
           Publishing is not set up yet. Missing in Vercel: <strong>{missingNames.join(", ")}</strong>. Add them in Vercel
           &rarr; Settings &rarr; Environment Variables and redeploy (steps are in the README). Until then, write the post
           and use <strong>Download .md file</strong>.
@@ -242,7 +242,7 @@ export default function BlogAdminForm() {
       </p>
 
       <div className="admin-photo">
-        <div className="field field-light" style={{ marginBottom: "0.5rem" }}>
+        <div className="field field-light">
           <label htmlFor="photo-alt">Photo description (for Google and screen readers)</label>
           <input
             id="photo-alt"
@@ -271,7 +271,7 @@ export default function BlogAdminForm() {
       </div>
 
       {status && (
-        <div className={`form-status ${status.type === "ok" ? "form-status--ok" : "form-status--error"}`} style={{ marginTop: "1rem" }}>
+        <div className={`form-status ${status.type === "ok" ? "form-status--ok" : "form-status--error"}`}>
           {status.text}
         </div>
       )}

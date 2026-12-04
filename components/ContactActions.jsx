@@ -20,8 +20,7 @@ export default function ContactActions({
   const roomAttr = room ? { "data-room": room } : {};
   return (
     <div
-      className={`hero-actions contact-actions${desktopOnly ? " contact-actions--desktop" : ""}`}
-      style={center ? { justifyContent: "center" } : undefined}
+      className={`hero-actions contact-actions${center ? " contact-actions--center" : ""}${desktopOnly ? " contact-actions--desktop" : ""}`}
     >
       {showBook && (
         <a href={BOOKING_ENGINE_URL} target="_blank" rel="noopener noreferrer" className="btn btn--copper" data-track={track} {...roomAttr}>

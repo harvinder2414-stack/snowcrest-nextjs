@@ -37,11 +37,11 @@ export default function ContactPage({ searchParams }) {
         </div>
       </section>
 
-      <section className="section section--linen-soft" style={{ textAlign: "center" }}>
+      <section className="section section--linen-soft section--cta">
         <div className="container">
           <p className="eyebrow">Fastest way to book</p>
-          <h2 style={{ fontSize: "1.6rem", marginBottom: "1rem" }}>Book online instantly</h2>
-          <p style={{ color: "var(--ink-soft)", maxWidth: "30rem", margin: "0 auto 1.5rem" }}>
+          <h2>Book online instantly</h2>
+          <p>
             Real-time availability and rates, secure payment, instant
             confirmation.
           </p>
@@ -57,7 +57,7 @@ export default function ContactPage({ searchParams }) {
         </div>
       </section>
 
-      <section className="section section--linen-soft" style={{ paddingTop: 0 }}>
+      <section className="section section--linen-soft section--flush-top">
         <div className="container">
           <div className="split">
             <div className="split-copy">
@@ -73,7 +73,7 @@ export default function ContactPage({ searchParams }) {
             </div>
             <div className="split-copy">
               <p className="eyebrow">Prefer to reach us directly?</p>
-              <h2 style={{ fontSize: "1.6rem", marginBottom: "1rem" }}>Other ways to book</h2>
+              <h2>Other ways to book</h2>
               <div className="contact-methods">
                 <div className="contact-method">
                   <div>
@@ -114,11 +114,11 @@ export default function ContactPage({ searchParams }) {
         </div>
       </section>
 
-      <section className="section section--linen-soft" style={{ paddingTop: 0 }}>
+      <section className="section section--linen-soft section--flush-top">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">Find us</p>
-            <h2 style={{ fontSize: "1.6rem" }}>Banikhet, near Dalhousie</h2>
+            <h2>Banikhet, near Dalhousie</h2>
           </div>
           <div className="map-embed">
             <iframe

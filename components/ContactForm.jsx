@@ -140,7 +140,7 @@ export default function ContactForm({ initialValues = {} }) {
         </div>
       )}
 
-      <button type="submit" className="btn btn--copper" style={{ marginTop: "1.25rem" }} disabled={submitting}>
+      <button type="submit" className="btn btn--copper" disabled={submitting}>
         {submitting ? "Sending..." : "Send booking request"}
       </button>
     </form>

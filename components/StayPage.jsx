@@ -1,13 +1,12 @@
 import Link from "next/link";
 import AmenityIcon from "@/components/AmenityIcon";
 import RoomVisual from "@/components/RoomVisual";
-import RidgeDivider from "@/components/RidgeDivider";
 import FAQAccordion from "@/components/FAQAccordion";
 import ContactActions from "@/components/ContactActions";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Photo from "@/components/Photo";
 import { rooms } from "@/lib/rooms";
-import { photos } from "@/lib/photos";
+import { slot } from "@/lib/imageSlots";
 
 // Shared layout for /family-stay, /couple-stay and /group-stay.
 // All the text comes from lib/stays.js.
@@ -19,7 +18,7 @@ export default function StayPage({ stay }) {
   // No FAQPage markup here: most of these questions also appear on the
   // homepage, and Google asks for a repeated Q&A to be marked up only once.
   // The visible Q&A below is what answer engines read.
-  const image = photos[stay.image];
+  const image = slot(stay.image);
 
   return (
     <>
@@ -51,8 +50,7 @@ export default function StayPage({ stay }) {
 
       <section className="section section--night">
         <div className="container">
-          <RidgeDivider tone="night" />
-          <div className="section-head" style={{ marginTop: "2.5rem" }}>
+          <div className="section-head">
             <h2>{stay.highlightsTitle}</h2>
           </div>
           <div className="amenity-grid">
@@ -71,7 +69,7 @@ export default function StayPage({ stay }) {
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">Rooms we suggest</p>
-            <h2 style={{ fontSize: "1.6rem" }}>Best rooms for this kind of stay</h2>
+            <h2>Best rooms for this kind of stay</h2>
           </div>
           <div className="related-rooms">
             {stayRooms.map((r, i) => (
@@ -81,7 +79,7 @@ export default function StayPage({ stay }) {
                 </div>
                 <div>
                   <h3>{r.name}</h3>
-                  <p style={{ margin: "0.25rem 0" }}>{r.blurb}</p>
+                  <p>{r.blurb}</p>
                   <span className="room-price">{r.priceLabel}</span>
                 </div>
               </Link>
@@ -94,7 +92,7 @@ export default function StayPage({ stay }) {
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">Questions</p>
-            <h2 style={{ fontSize: "1.6rem" }}>Good to know</h2>
+            <h2>Good to know</h2>
           </div>
           <FAQAccordion items={stay.faqs} />
           <div className="inline-links">
@@ -105,12 +103,12 @@ export default function StayPage({ stay }) {
         </div>
       </section>
 
-      <section className="section section--night" style={{ textAlign: "center" }}>
+      <section className="section section--night section--cta">
         <div className="container">
-          <h2 style={{ fontSize: "clamp(1.8rem, 3.4vw, 2.6rem)", maxWidth: "32rem", margin: "0 auto 1rem" }}>
+          <h2>
             {stay.ctaTitle}
           </h2>
-          <p style={{ color: "var(--mist-soft)", maxWidth: "30rem", margin: "0 auto" }}>
+          <p>
             Check availability online, or message us your dates on WhatsApp.
           </p>
           <ContactActions dark center message={stay.whatsappMessage} track="stay_footer" />

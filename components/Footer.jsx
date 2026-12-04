@@ -1,56 +1,63 @@
 import Link from "next/link";
-import RidgeDivider from "./RidgeDivider";
 import { rooms } from "@/lib/rooms";
-import { HOTEL_PHONE_DISPLAY, HOTEL_EMAIL, HOTEL_FULL_ADDRESS, TEL_LINK, HOTEL_WHATSAPP_DISPLAY, whatsappLink } from "@/lib/config";
+import { HOTEL_PHONE_DISPLAY, HOTEL_EMAIL, HOTEL_FULL_ADDRESS, TEL_LINK, HOTEL_WHATSAPP_DISPLAY, BOOKING_ENGINE_URL, whatsappLink } from "@/lib/config";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <RidgeDivider tone="night" />
-        <div className="footer-grid" style={{ marginTop: "2.5rem" }}>
+        <div className="footer-grid">
           <div>
             <div className="footer-mark">
               Luxe Vista
               <span className="footer-mark-byline">by Snow Crest</span>
             </div>
-            <p style={{ marginTop: "1rem", maxWidth: "26rem", fontSize: "0.95rem" }}>
-              A mountain-view hotel in Banikhet, Dalhousie — verified rooms,
-              real photos, and direct WhatsApp booking. Snow Crest&apos;s
-              flagship property.
+            <p className="footer-tagline">Stay Worth Remembering</p>
+            <p>
+              A 4-star mountain view hotel in Banikhet, Dalhousie. Verified rooms, real photos and direct booking.
+            </p>
+            <p>
+              <a href={BOOKING_ENGINE_URL} target="_blank" rel="noopener noreferrer" className="text-link" data-track="footer">
+                Book direct →
+              </a>
             </p>
           </div>
 
-          <div>
-            <h4>Explore</h4>
-            <ul>
-              <li><Link href="/luxe-vista">Location &amp; distances</Link></li>
-              <li><Link href="/rooms">Rooms &amp; rates</Link></li>
-              <li><Link href="/gallery">Photo gallery</Link></li>
-              <li><Link href="/offers">Offers</Link></li>
-              <li><Link href="/about">About Us</Link></li>
-              <li><Link href="/blog">Dalhousie travel guide</Link></li>
-              <li><Link href="/dalhousie-khajjiar-faq">Dalhousie &amp; Khajjiar FAQs</Link></li>
-            </ul>
-            <h4 style={{ marginTop: "1.25rem" }}>Rooms</h4>
-            <ul>
-              {rooms.map((r) => (
-                <li key={r.slug}><Link href={`/rooms/${r.slug}`}>{r.name}</Link></li>
-              ))}
-            </ul>
-            <h4 style={{ marginTop: "1.25rem" }}>Stay your way</h4>
-            <ul>
-              <li><Link href="/family-stay">Family stay</Link></li>
-              <li><Link href="/couple-stay">Couple stay</Link></li>
-              <li><Link href="/group-stay">Group &amp; celebrations</Link></li>
-            </ul>
+          <div className="footer-cols">
+            <div>
+              <h4>Explore</h4>
+              <ul>
+                <li><Link href="/rooms">Rooms &amp; rates</Link></li>
+                <li><Link href="/gallery">Photo gallery</Link></li>
+                <li><Link href="/luxe-vista">Location</Link></li>
+                <li><Link href="/offers">Offers</Link></li>
+                <li><Link href="/blog">Travel guide</Link></li>
+                <li><Link href="/dalhousie-khajjiar-faq">Dalhousie &amp; Khajjiar FAQs</Link></li>
+                <li><Link href="/about">About Us</Link></li>
+                <li><Link href="/contact">Contact</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Rooms</h4>
+              <ul>
+                {rooms.map((r) => (
+                  <li key={r.slug}><Link href={`/rooms/${r.slug}`}>{r.name}</Link></li>
+                ))}
+              </ul>
+              <h4 className="footer-h4-gap">Stay your way</h4>
+              <ul>
+                <li><Link href="/family-stay">Family stay</Link></li>
+                <li><Link href="/couple-stay">Couple stay</Link></li>
+                <li><Link href="/group-stay">Groups &amp; celebrations</Link></li>
+              </ul>
+            </div>
           </div>
 
           <div>
-            <h4>Visit</h4>
+            <h4>Visit &amp; contact</h4>
             <ul>
               <li>{HOTEL_FULL_ADDRESS}</li>
-              <li>~6,000 ft, about 7 km from Dalhousie Mall Road</li>
+              <li>About 7 km from Dalhousie Mall Road</li>
               <li><a href={TEL_LINK} data-track="footer">Call {HOTEL_PHONE_DISPLAY}</a></li>
               <li>
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" data-track="footer">
@@ -59,12 +66,7 @@ export default function Footer() {
               </li>
               <li><a href={`mailto:${HOTEL_EMAIL}`}>{HOTEL_EMAIL}</a></li>
               <li>
-                <a
-                  href="https://www.instagram.com/hotelsnowcrest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                >
+                <a href="https://www.instagram.com/hotelsnowcrest" target="_blank" rel="noopener noreferrer" className="social-link">
                   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                     <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" />
                     <circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" strokeWidth="1.8" />

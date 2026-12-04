@@ -44,7 +44,7 @@ export default function DestinationFaqPage() {
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">Dalhousie</p>
-            <h2 style={{ fontSize: "1.6rem" }}>Planning a trip to Dalhousie</h2>
+            <h2>Planning a trip to Dalhousie</h2>
           </div>
           <FAQAccordion items={dalhousieFaqs} />
         </div>
@@ -54,10 +54,10 @@ export default function DestinationFaqPage() {
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">Khajjiar</p>
-            <h2 style={{ fontSize: "1.6rem" }}>Visiting Khajjiar</h2>
+            <h2>Visiting Khajjiar</h2>
           </div>
           <FAQAccordion items={khajjiarFaqs} />
-          <p style={{ marginTop: "1.5rem" }}>
+          <p>
             Staying with us? See the{" "}
             <Link href="/luxe-vista#distances" className="text-link">
               distances from the hotel
@@ -75,12 +75,12 @@ export default function DestinationFaqPage() {
         </div>
       </section>
 
-      <section className="section section--night" style={{ textAlign: "center" }}>
+      <section className="section section--night section--cta">
         <div className="container">
-          <h2 style={{ fontSize: "clamp(1.8rem, 3.4vw, 2.6rem)", maxWidth: "32rem", margin: "0 auto 1rem" }}>
+          <h2>
             Stay near Dalhousie and Khajjiar
           </h2>
-          <p style={{ color: "var(--mist-soft)", maxWidth: "30rem", margin: "0 auto" }}>
+          <p>
             Check availability online, or message us your dates on WhatsApp.
           </p>
           <ContactActions

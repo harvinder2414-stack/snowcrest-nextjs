@@ -1,10 +1,9 @@
 import Link from "next/link";
-import RidgeDivider from "@/components/RidgeDivider";
 import AmenityIcon from "@/components/AmenityIcon";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactActions from "@/components/ContactActions";
 import Photo from "@/components/Photo";
-import { photos } from "@/lib/photos";
+import { slot } from "@/lib/imageSlots";
 
 export const metadata = {
   title: "About Us — Hotel in Dalhousie, Himachal Pradesh",
@@ -47,7 +46,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="split-art">
-              <Photo photo={photos.lobby} />
+              <Photo photo={slot("aboutIntro")} />
             </div>
           </div>
         </div>
@@ -55,8 +54,7 @@ export default function AboutPage() {
 
       <section className="section section--night">
         <div className="container">
-          <RidgeDivider tone="night" />
-          <div className="section-head" style={{ marginTop: "2.5rem" }}>
+          <div className="section-head">
             <p className="eyebrow">In practice</p>
             <h2>How that shows up during your stay</h2>
           </div>
@@ -85,9 +83,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--linen" style={{ textAlign: "center" }}>
+      <section className="section section--linen section--cta">
         <div className="container">
-          <h2 style={{ maxWidth: "28rem", margin: "0 auto 1.5rem" }}>Come see it for yourself</h2>
+          <h2>Come see it for yourself</h2>
           <ContactActions center track="about_footer" />
         </div>
       </section>
