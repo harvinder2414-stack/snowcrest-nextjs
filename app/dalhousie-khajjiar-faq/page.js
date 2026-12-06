@@ -9,7 +9,7 @@ import { faqSchema } from "@/lib/schema";
 export const metadata = {
   title: "Dalhousie & Khajjiar Travel FAQs",
   description:
-    "Answers to common questions about Dalhousie and Khajjiar: best time to visit, how to reach, distances, places to see and day-trip planning, from Hotel Luxe Vista by Snow Crest in Banikhet.",
+    "Answers to common questions about Dalhousie and Khajjiar: best time to visit, how to reach, distances, places to see and day-trip planning, from Hotel Luxe Vista Dalhousie By Snow Crest in Banikhet.",
   alternates: { canonical: "/dalhousie-khajjiar-faq" },
 };
 
@@ -87,7 +87,7 @@ export default function DestinationFaqPage() {
             dark
             center
             track="destination_faq"
-            message="Hi, I'm planning a trip to Dalhousie and Khajjiar and would like to check availability at Hotel Luxe Vista by Snow Crest. Dates: ___ ."
+            message="Hi, I'm planning a trip to Dalhousie and Khajjiar and would like to check availability at Hotel Luxe Vista Dalhousie By Snow Crest. Dates: ___ ."
           />
         </div>
       </section>

@@ -196,3 +196,23 @@ closing section), `ContactActions` (Book / WhatsApp / Call buttons).
 
 To swap a photo: change the key in `imageSlots.js` or `rooms.js`. To add a new
 one: put the file in `public/images/`, add one line in `photos.js`, then use its key.
+
+## Live reviews (Google + Tripadvisor)
+
+The homepage shows ratings, review counts and a few featured reviews fetched
+live from the official Google Places API and Tripadvisor Content API (about
+hourly). Without keys it shows fixed fallback ratings from
+`lib/reviewsFallback.js`, so nothing ever breaks.
+
+One-time setup (add in Vercel -> Settings -> Environment Variables, then redeploy):
+
+1. **Google:** Google Cloud Console -> create a project -> enable
+   **Places API (New)** -> Credentials -> create an API key and restrict it to
+   Places API (New). Find the hotel's **Place ID** with Google's "Place ID Finder".
+   Set `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID`.
+2. **Tripadvisor:** register at tripadvisor.com/developers for a Content API
+   key. Set `TRIPADVISOR_API_KEY`. The hotel's location ID (33925711) is built in.
+
+Rules to follow: never edit review text, keep the "View on Google / Tripadvisor"
+links, and keep Tripadvisor's own rating graphic where its rating is shown.
+Check each platform's current terms and pricing before going live.

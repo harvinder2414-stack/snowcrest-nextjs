@@ -29,11 +29,11 @@ const manrope = Manrope({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Hotel Luxe Vista by Snow Crest | Mountain View Hotel in Dalhousie",
-    template: "%s | Hotel Luxe Vista by Snow Crest",
+    default: "Hotel Luxe Vista Dalhousie By Snow Crest | Mountain View Hotel",
+    template: "%s | Hotel Luxe Vista Dalhousie By Snow Crest",
   },
   description:
-    "Stay at Hotel Luxe Vista by Snow Crest, a mountain view hotel in Banikhet near Dalhousie. Enjoy comfortable rooms, private balconies, mountain views and easy access to Dalhousie and Khajjiar.",
+    "Stay at Hotel Luxe Vista Dalhousie By Snow Crest, a mountain view hotel in Banikhet near Dalhousie. Enjoy comfortable rooms, private balconies, mountain views and easy access to Dalhousie and Khajjiar.",
   robots: {
     index: true,
     follow: true,
@@ -46,14 +46,14 @@ export const metadata = {
     ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
     : {}),
   openGraph: {
-    siteName: "Hotel Luxe Vista by Snow Crest",
+    siteName: "Hotel Luxe Vista Dalhousie By Snow Crest",
     type: "website",
     locale: "en_IN",
     // No url/title/description here on purpose: every page inherits this block,
     // so setting them here would make all pages share the homepage's preview.
     // Without them, WhatsApp/Facebook fall back to each page's own <title>
     // and description.
-    images: [{ url: "/images/hotel-exterior.webp", width: 1360, height: 908, alt: "Hotel Luxe Vista by Snow Crest, a hotel in Banikhet near Dalhousie" }],
+    images: [{ url: "/images/hotel-exterior.webp", width: 1360, height: 908, alt: "Hotel Luxe Vista Dalhousie By Snow Crest, a hotel in Banikhet near Dalhousie" }],
   },
   twitter: {
     card: "summary_large_image",

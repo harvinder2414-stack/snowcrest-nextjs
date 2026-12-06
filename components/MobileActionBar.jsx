@@ -10,7 +10,7 @@ export default function MobileActionBar() {
         Call
       </a>
       <a
-        href={whatsappLink("Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest.")}
+        href={whatsappLink("Hi, I'd like to check availability at Hotel Luxe Vista Dalhousie By Snow Crest.")}
         target="_blank"
         rel="noopener noreferrer"
         className="action-bar-btn action-bar-btn--wa"

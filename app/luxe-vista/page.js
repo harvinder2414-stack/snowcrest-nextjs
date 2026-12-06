@@ -24,7 +24,7 @@ import {
 export const metadata = {
   title: { absolute: "Hotel in Banikhet near Dalhousie & Khajjiar | Luxe Vista" },
   description:
-    "Where Hotel Luxe Vista by Snow Crest is: Banikhet, about 7 km from Dalhousie Mall Road and 20–24 km from Khajjiar, at roughly 6,000 ft. Address, distances and how to get here.",
+    "Where Hotel Luxe Vista Dalhousie By Snow Crest is: Banikhet, about 7 km from Dalhousie Mall Road and 20–24 km from Khajjiar, at roughly 6,000 ft. Address, distances and how to get here.",
   alternates: { canonical: "/luxe-vista" },
 };
 
@@ -32,7 +32,7 @@ export const metadata = {
 // different answers to the same question.
 const pick = (q) => faqs.find((f) => f.question === q)?.answer;
 const locationQa = [
-  { q: "Where is Hotel Luxe Vista by Snow Crest located?", a: pick("Is Luxe Vista located in Dalhousie or near it?") },
+  { q: "Where is Hotel Luxe Vista Dalhousie By Snow Crest located?", a: pick("Is Luxe Vista located in Dalhousie or near it?") },
   { q: "How far is the hotel from Dalhousie Mall Road?", a: pick("How far is the hotel from Dalhousie Mall Road?") },
   { q: "How far is Khajjiar from the hotel?", a: pick("How far is Khajjiar from the hotel?") },
   { q: "How do I reach Luxe Vista from Pathankot?", a: pick("How do I reach Luxe Vista from Pathankot?") },
@@ -103,7 +103,7 @@ export default function LuxeVistaPage() {
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">At a glance</p>
-            <h2>Hotel Luxe Vista by Snow Crest: key facts</h2>
+            <h2>Hotel Luxe Vista Dalhousie By Snow Crest: key facts</h2>
           </div>
           <dl className="facts">
             <div><dt>Name</dt><dd>{HOTEL_NAME}</dd></div>
@@ -114,7 +114,7 @@ export default function LuxeVistaPage() {
             <div><dt>Check-in / check-out</dt><dd>Check-in from 12:00 PM, check-out by 11:00 AM</dd></div>
             <div><dt>Facilities</dt><dd>In-house multi-cuisine restaurant, free parking, Wi-Fi, lift, in-room heating, marble bathrooms</dd></div>
             <div><dt>Phone</dt><dd><a href={TEL_LINK} data-track="location_facts">{HOTEL_PHONE_DISPLAY}</a></dd></div>
-            <div><dt>WhatsApp</dt><dd><a href={whatsappLink("Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest.")} target="_blank" rel="noopener noreferrer" data-track="location_facts">{HOTEL_WHATSAPP_DISPLAY}</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href={whatsappLink("Hi, I'd like to check availability at Hotel Luxe Vista Dalhousie By Snow Crest.")} target="_blank" rel="noopener noreferrer" data-track="location_facts">{HOTEL_WHATSAPP_DISPLAY}</a></dd></div>
             <div><dt>Book direct</dt><dd><a href={BOOKING_ENGINE_URL} target="_blank" rel="noopener noreferrer" data-track="location_facts">Live availability and online booking</a>, or message us your dates on WhatsApp</dd></div>
           </dl>
         </div>
@@ -220,7 +220,7 @@ export default function LuxeVistaPage() {
           <ContactActions
             center
             track="location_footer"
-            message="Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest. Dates: ___ ."
+            message="Hi, I'd like to check availability at Hotel Luxe Vista Dalhousie By Snow Crest. Dates: ___ ."
           />
         </div>
       </section>

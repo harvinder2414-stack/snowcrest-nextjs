@@ -4,7 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata = {
   title: "Dalhousie Travel Guide & Journal",
-  description: "A Dalhousie travel guide — places to visit in Dalhousie, day trips, how to reach Dalhousie, and the best time to visit, from Hotel Luxe Vista by Snow Crest.",
+  description: "A Dalhousie travel guide — places to visit in Dalhousie, day trips, how to reach Dalhousie, and the best time to visit, from Hotel Luxe Vista Dalhousie By Snow Crest.",
   alternates: { canonical: "/blog" },
 };
 

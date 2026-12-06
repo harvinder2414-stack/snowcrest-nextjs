@@ -7,7 +7,7 @@ import { BOOKING_ENGINE_URL, TEL_LINK, HOTEL_PHONE_DISPLAY, whatsappLink } from 
 // showBook: false when the page already has its own booking button nearby
 //           (avoids two competing "Book" buttons side by side).
 export default function ContactActions({
-  message = "Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest.",
+  message = "Hi, I'd like to check availability at Hotel Luxe Vista Dalhousie By Snow Crest.",
   dark = false,
   center = false,
   bookLabel = "Check Availability",

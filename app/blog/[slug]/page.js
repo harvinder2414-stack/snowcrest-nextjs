@@ -59,7 +59,7 @@ export default function BlogPostPage({ params }) {
           <aside className="stay-box" aria-labelledby="stay-box-title">
             <h2 id="stay-box-title">Where to stay</h2>
             <p>
-              Hotel Luxe Vista by Snow Crest is in Banikhet, about 7 km from Dalhousie Mall Road and
+              Hotel Luxe Vista Dalhousie By Snow Crest is in Banikhet, about 7 km from Dalhousie Mall Road and
               20–24 km from Khajjiar, with a mountain-facing window in every room.
             </p>
             <ul>
@@ -86,7 +86,7 @@ export default function BlogPostPage({ params }) {
             <ContactActions
               center
               track="blog_post"
-              message={`Hi, I read "${post.title}" on your website and I'd like to check availability at Hotel Luxe Vista by Snow Crest. Dates: ___ .`}
+              message={`Hi, I read "${post.title}" on your website and I'd like to check availability at Hotel Luxe Vista Dalhousie By Snow Crest. Dates: ___ .`}
             />
           </div>
 

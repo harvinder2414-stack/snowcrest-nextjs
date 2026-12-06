@@ -137,9 +137,9 @@ h4 { font-size: 1rem; }
 .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
 .nav-call { display: none; font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--text); white-space: nowrap; }
 .nav-call:hover { color: var(--gold-deep); }
-.nav-book-btn { min-height: 2.25rem; padding: 0 1rem; font-size: 0.8rem; }
+.nav-book-btn { min-height: 2.5rem; padding: 0 1rem; font-size: 0.8rem; }
 .nav-toggle {
-  min-height: 2.25rem; padding: 0 0.85rem; background: transparent;
+  min-height: 2.5rem; padding: 0 0.85rem; background: transparent;
   border: 1px solid var(--line-strong); border-radius: var(--radius);
   font: 600 0.8rem var(--font-body); color: var(--text); cursor: pointer;
 }
@@ -170,7 +170,7 @@ h4 { font-size: 1rem; }
 .hero .container { position: relative; z-index: 1; padding-top: 5rem; padding-bottom: clamp(1.75rem, 4.5vw, 3.25rem); }
 .hero-grid > div { max-width: 40rem; }
 .hero-eyebrow { margin: 0 0 0.75rem; font: 600 0.72rem/1.4 var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-soft); }
-.hero h1 { font-size: clamp(1.9rem, 4.6vw, 3.25rem); line-height: 1.1; color: #fff; max-width: 22ch; }
+.hero h1 { font-size: clamp(1.75rem, 3.9vw, 2.9rem); line-height: 1.12; color: #fff; max-width: 28ch; }
 .hero-sub { margin: 0.9rem 0 0; max-width: 32rem; color: rgba(255, 255, 255, 0.9); font-size: clamp(0.95rem, 1.2vw, 1.05rem); }
 .hero-highlights { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1rem; padding: 0; list-style: none; font-size: 0.82rem; color: rgba(255, 255, 255, 0.85); letter-spacing: 0.04em; }
 .hero-highlights li { display: flex; align-items: center; gap: 0.45rem; }
@@ -477,3 +477,19 @@ h4 { font-size: 1rem; }
 .section--night .step p { color: var(--on-dark-muted); }
 .map-embed { aspect-ratio: 16 / 9; max-height: 24rem; }
 .room-price + h2, .room-price + .feature-list { margin-top: 1.1rem; }
+
+/* ---------- live reviews ---------- */
+.review-sources { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+.review-source { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.7rem; padding: 0.7rem 1rem; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; font-size: 0.88rem; }
+.review-source:hover { border-color: var(--gold); }
+.review-source-name { font: 600 0.68rem var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.review-source-score { font: 500 1.35rem var(--font-display); color: var(--charcoal); }
+.review-source-count { color: var(--muted); }
+.review-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+.review-card { display: flex; flex-direction: column; margin: 0; padding: 1.15rem 1.2rem; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); }
+.review-card-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.review-card-source { font: 600 0.66rem var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); }
+.review-card blockquote { margin: 0.75rem 0; font: 400 1rem/1.6 var(--font-display); color: var(--charcoal); }
+.review-card figcaption { margin-top: auto; font-size: 0.8rem; color: var(--muted); }
+.review-card figcaption a { color: var(--gold-deep); }
+@media (min-width: 800px) { .review-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }

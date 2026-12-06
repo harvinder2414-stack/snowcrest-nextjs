@@ -6,7 +6,7 @@ import { rooms } from "@/lib/rooms";
 
 export const metadata = {
   title: "Hotel Rooms in Dalhousie | Mountain View Rooms",
-  description: "Mountain view rooms in Dalhousie at Hotel Luxe Vista by Snow Crest, Banikhet — 27 hotel rooms across four categories, starting from ₹2,300 a night.",
+  description: "Mountain view rooms in Dalhousie at Hotel Luxe Vista Dalhousie By Snow Crest, Banikhet — 27 hotel rooms across four categories, starting from ₹2,300 a night.",
   alternates: { canonical: "/rooms" },
 };
 
@@ -82,7 +82,7 @@ export default function RoomsPage() {
             dark
             center
             track="rooms_footer"
-            message="Hi, which room at Hotel Luxe Vista by Snow Crest would suit us? Dates: ___ . Guests: ___ ."
+            message="Hi, which room at Hotel Luxe Vista Dalhousie By Snow Crest would suit us? Dates: ___ . Guests: ___ ."
           />
         </div>
       </section>

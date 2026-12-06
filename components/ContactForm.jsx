@@ -26,7 +26,7 @@ export default function ContactForm({ initialValues = {} }) {
   function buildSummary() {
     const room = rooms.find((r) => r.slug === form.roomType);
     const lines = [
-      `Booking request — Hotel Luxe Vista by Snow Crest`,
+      `Booking request — Hotel Luxe Vista Dalhousie By Snow Crest`,
       `Name: ${form.name}`,
       `Phone: ${form.phone}`,
       form.email ? `Email: ${form.email}` : null,
@@ -64,7 +64,7 @@ export default function ContactForm({ initialValues = {} }) {
     const summary = buildSummary();
     const waLink = `https://wa.me/${HOTEL_WHATSAPP}?text=${encodeURIComponent(summary)}`;
     const mailLink = `mailto:${HOTEL_EMAIL}?subject=${encodeURIComponent(
-      "Booking request — Hotel Luxe Vista by Snow Crest"
+      "Booking request — Hotel Luxe Vista Dalhousie By Snow Crest"
     )}&body=${encodeURIComponent(summary)}`;
 
     trackEvent("whatsapp_click", { link_location: "contact_form" });

@@ -2,7 +2,7 @@ import Link from "next/link";
 import AmenityIcon from "@/components/AmenityIcon";
 import HeroBookBar from "@/components/HeroBookBar";
 import FAQAccordion from "@/components/FAQAccordion";
-import StarRating from "@/components/StarRating";
+import Reviews from "@/components/Reviews";
 import ContactActions from "@/components/ContactActions";
 import RoomCard from "@/components/RoomCard";
 import PostCard from "@/components/PostCard";
@@ -14,18 +14,22 @@ import { getAllPosts } from "@/lib/posts";
 import { faqs } from "@/lib/faqs";
 import { slot } from "@/lib/imageSlots";
 import { faqSchema } from "@/lib/schema";
+import { getReviews, REVALIDATE_SECONDS } from "@/lib/reviews";
 import { BOOKING_ENGINE_URL } from "@/lib/config";
 
 export const metadata = {
-  title: { absolute: "Hotel Luxe Vista by Snow Crest | Mountain View Hotel in Dalhousie" },
+  title: { absolute: "Hotel Luxe Vista Dalhousie By Snow Crest | Mountain View Hotel" },
   description:
-    "Stay at Hotel Luxe Vista by Snow Crest, a mountain view hotel in Banikhet near Dalhousie. Enjoy comfortable rooms, private balconies, mountain views and easy access to Dalhousie and Khajjiar.",
+    "Stay at Hotel Luxe Vista Dalhousie By Snow Crest, a mountain view hotel in Banikhet near Dalhousie. Enjoy comfortable rooms, private balconies, mountain views and easy access to Dalhousie and Khajjiar.",
   alternates: { canonical: "/" },
 };
 
 // FAQPage markup for the questions shown on this page (marked up once per
 // site). The homepage shows the top questions; all of them are on
 // /dalhousie-khajjiar-faq.
+// The page rebuilds about hourly so live reviews stay fresh.
+export const revalidate = REVALIDATE_SECONDS;
+
 const homeFaqs = faqs.slice(0, 6);
 const homeFaqSchema = faqSchema(homeFaqs);
 
@@ -50,8 +54,9 @@ const directBenefits = [
   { icon: "badge", title: "Secure booking", text: "Complete your reservation securely through our own booking engine." },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
   const posts = getAllPosts().slice(0, 3);
+  const reviews = await getReviews();
 
   return (
     <>
@@ -66,7 +71,7 @@ export default function HomePage() {
           <div className="hero-grid">
             <div>
               <p className="hero-eyebrow">Stay Worth Remembering</p>
-              <h1>Hotel Luxe Vista by Snow Crest — Mountain View Hotel in Dalhousie</h1>
+              <h1>Hotel Luxe Vista Dalhousie By Snow Crest — Mountain View Hotel in Dalhousie</h1>
               <p className="hero-sub">
                 A peaceful mountain view stay in Banikhet, about 7 km from Dalhousie Mall Road.
               </p>
@@ -79,7 +84,7 @@ export default function HomePage() {
                 dark
                 desktopOnly
                 track="home_hero"
-                message="Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest."
+                message="Hi, I'd like to check availability at Hotel Luxe Vista Dalhousie By Snow Crest."
               />
             </div>
           </div>
@@ -99,7 +104,7 @@ export default function HomePage() {
           <div className="stat-strip-inner">
             <div className="stat-item"><strong>4-Star</strong><span>Hotel</span></div>
             <div className="stat-item"><strong>27</strong><span>Rooms</span></div>
-            <div className="stat-item"><strong>4.5★</strong><span>Google rating</span></div>
+            <div className="stat-item"><strong>{reviews.google.rating.toFixed(1)}★</strong><span>Google rating</span></div>
             <div className="stat-item"><strong>7 km</strong><span>To Mall Road</span></div>
           </div>
         </div>
@@ -224,37 +229,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---------- REVIEWS ---------- */}
-      <section className="section section--linen-soft">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">Guest reviews</p>
-            <h2>What guests say</h2>
-            <div className="rating-row">
-              <StarRating rating={4.5} />
-              <span>4.5 on Google (93 reviews)</span>
-            </div>
-            <div className="rating-row">
-              <StarRating rating={4.9} />
-              <span>4.9/5 on Tripadvisor (20 reviews)</span>
-            </div>
-          </div>
-          <div className="testimonial-row">
-            <div className="testimonial">
-              <blockquote>&ldquo;Clean, tidy, and a beautiful view of snow-laden mountains — the food was excellent too.&rdquo;</blockquote>
-              <cite>Guest review, Google</cite>
-            </div>
-            <div className="testimonial">
-              <blockquote>&ldquo;Staff were courteous and helpful, and the location was genuinely peaceful.&rdquo;</blockquote>
-              <cite>Guest review, Tripadvisor</cite>
-            </div>
-            <div className="testimonial">
-              <blockquote>&ldquo;A memorable stay — we&apos;d come back for the view alone.&rdquo;</blockquote>
-              <cite>Guest review, Google</cite>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ---------- REVIEWS (live from Google + Tripadvisor) ---------- */}
+      <Reviews data={reviews} />
 
       {/* ---------- JOURNAL ---------- */}
       <section className="section section--linen">
@@ -294,7 +270,7 @@ export default function HomePage() {
         eyebrow="Plan your stay"
         title="Stay Worth Remembering"
         text="Check availability online, or send us your dates on WhatsApp and we'll confirm the same day."
-        message="Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest."
+        message="Hi, I'd like to check availability at Hotel Luxe Vista Dalhousie By Snow Crest."
         track="home_footer"
       />
     </>

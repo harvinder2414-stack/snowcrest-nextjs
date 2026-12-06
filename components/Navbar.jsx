@@ -23,7 +23,7 @@ export default function Navbar() {
   return (
     <header className="nav">
       <div className="container">
-        <Link href="/" className="nav-mark" aria-label="Hotel Luxe Vista by Snow Crest, home">
+        <Link href="/" className="nav-mark" aria-label="Hotel Luxe Vista Dalhousie By Snow Crest, home">
           Luxe Vista
           <span className="nav-mark-byline">by Snow Crest</span>
         </Link>
@@ -71,7 +71,7 @@ export default function Navbar() {
             Call {HOTEL_PHONE_DISPLAY}
           </a>
           <a
-            href={whatsappLink("Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest.")}
+            href={whatsappLink("Hi, I'd like to check availability at Hotel Luxe Vista Dalhousie By Snow Crest.")}
             target="_blank"
             rel="noopener noreferrer"
             data-track="mobile_menu"

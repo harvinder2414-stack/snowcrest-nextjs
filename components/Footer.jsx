@@ -80,7 +80,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Hotel Luxe Vista by Snow Crest</span>
+          <span>© {new Date().getFullYear()} Hotel Luxe Vista Dalhousie By Snow Crest</span>
           <span>
             Banikhet, Dalhousie, Himachal Pradesh{" · "}
             <Link href="/admin/blog" rel="nofollow" className="footer-team-link">Team login</Link>

@@ -15,7 +15,7 @@ import {
 
 export const metadata = {
   title: "Dalhousie Hotel Booking",
-  description: "Book your hotel in Dalhousie directly — check availability and send a booking request to Hotel Luxe Vista by Snow Crest, Banikhet.",
+  description: "Book your hotel in Dalhousie directly — check availability and send a booking request to Hotel Luxe Vista Dalhousie By Snow Crest, Banikhet.",
   alternates: { canonical: "/contact" },
 };
 
@@ -79,7 +79,7 @@ export default function ContactPage({ searchParams }) {
                   <div>
                     <strong>WhatsApp</strong>
                     <span>
-                      <a href={whatsappLink("Hi, I'd like to check availability at Hotel Luxe Vista by Snow Crest.")} target="_blank" rel="noopener noreferrer" data-track="contact_page">
+                      <a href={whatsappLink("Hi, I'd like to check availability at Hotel Luxe Vista Dalhousie By Snow Crest.")} target="_blank" rel="noopener noreferrer" data-track="contact_page">
                         {HOTEL_WHATSAPP_DISPLAY}
                       </a>{" "}
                       — fastest response.
@@ -123,7 +123,7 @@ export default function ContactPage({ searchParams }) {
           <div className="map-embed">
             <iframe
               src="https://www.google.com/maps?q=Luxe%20Vista%20by%20Snow%20Crest%2C%20Banikhet%2C%20Dalhousie%2C%20Himachal%20Pradesh%20176306&z=15&output=embed"
-              title="Hotel Luxe Vista by Snow Crest on Google Maps"
+              title="Hotel Luxe Vista Dalhousie By Snow Crest on Google Maps"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

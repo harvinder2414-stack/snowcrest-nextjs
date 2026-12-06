@@ -6,7 +6,7 @@ import { slot } from "@/lib/imageSlots";
 
 export const metadata = {
   title: "Dalhousie Hotel Deals & Offers",
-  description: "Current Dalhousie hotel deals and hotel booking offers at Hotel Luxe Vista by Snow Crest, Banikhet — message us on WhatsApp for the best available rate.",
+  description: "Current Dalhousie hotel deals and hotel booking offers at Hotel Luxe Vista Dalhousie By Snow Crest, Banikhet — message us on WhatsApp for the best available rate.",
   alternates: { canonical: "/offers" },
 };
 
@@ -46,7 +46,7 @@ export default function OffersPage() {
               <ContactActions
                 track="offers"
                 bookLabel="Book Direct"
-                message="Hi, I'd like to know the best current rate and offers at Hotel Luxe Vista by Snow Crest. Dates: ___ ."
+                message="Hi, I'd like to know the best current rate and offers at Hotel Luxe Vista Dalhousie By Snow Crest. Dates: ___ ."
               />
             </div>
             <div className="split-art">
@@ -95,7 +95,7 @@ export default function OffersPage() {
             center
             track="offers"
             bookLabel="Book Direct"
-            message="Hi, I'd like to know the best current rate and offers at Hotel Luxe Vista by Snow Crest. Dates: ___ ."
+            message="Hi, I'd like to know the best current rate and offers at Hotel Luxe Vista Dalhousie By Snow Crest. Dates: ___ ."
           />
         </div>
       </section>

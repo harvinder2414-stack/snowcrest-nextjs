@@ -10,7 +10,7 @@ import { BOOKING_ENGINE_URL } from "@/lib/config";
 export const metadata = {
   title: "Photo Gallery: Rooms, Views & Hotel",
   description:
-    "Real photos of Hotel Luxe Vista by Snow Crest in Banikhet, near Dalhousie: the King Mountain View room, King Room with Balcony, Family Suite, Duplex Room and the mountain views.",
+    "Real photos of Hotel Luxe Vista Dalhousie By Snow Crest in Banikhet, near Dalhousie: the King Mountain View room, King Room with Balcony, Family Suite, Duplex Room and the mountain views.",
   alternates: { canonical: "/gallery" },
   openGraph: { images: [{ url: slot("shareImage").src, width: slot("shareImage").width, height: slot("shareImage").height, alt: slot("shareImage").alt }] },
 };

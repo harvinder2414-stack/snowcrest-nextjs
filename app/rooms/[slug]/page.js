@@ -111,7 +111,7 @@ export default function RoomDetailPage({ params }) {
                 track="room_page"
                 room={room.slug}
                 showBook={false}
-                message={`Hi, I'd like to check availability for the ${room.name} at Hotel Luxe Vista by Snow Crest. Dates: ___ .`}
+                message={`Hi, I'd like to check availability for the ${room.name} at Hotel Luxe Vista Dalhousie By Snow Crest. Dates: ___ .`}
               />
 
               {room.stays && room.stays.length > 0 && (
