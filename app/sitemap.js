@@ -14,6 +14,7 @@ export default function sitemap() {
     { path: "/family-stay", priority: 0.8, changeFrequency: "monthly" },
     { path: "/couple-stay", priority: 0.8, changeFrequency: "monthly" },
     { path: "/group-stay", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
     { path: "/dalhousie-khajjiar-faq", priority: 0.7, changeFrequency: "monthly" },
     { path: "/about", priority: 0.6, changeFrequency: "monthly" },
     { path: "/blog", priority: 0.7, changeFrequency: "weekly" },

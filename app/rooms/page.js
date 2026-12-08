@@ -1,14 +1,17 @@
 import Link from "next/link";
 import RoomCard from "@/components/RoomCard";
+import FAQAccordion from "@/components/FAQAccordion";
+import { pickFaqs, roomsFaqIds } from "@/lib/faqData";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactActions from "@/components/ContactActions";
 import { rooms } from "@/lib/rooms";
+import { withSocial } from "@/lib/seo";
 
-export const metadata = {
-  title: "Hotel Rooms in Dalhousie | Mountain View Rooms",
+export const metadata = withSocial({
+  title: "Hotel Rooms in Dalhousie",
   description: "Mountain view rooms in Dalhousie at Hotel Luxe Vista Dalhousie By Snow Crest, Banikhet — 27 hotel rooms across four categories, starting from ₹2,300 a night.",
   alternates: { canonical: "/rooms" },
-};
+});
 
 export default function RoomsPage() {
   return (
@@ -67,6 +70,19 @@ export default function RoomsPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section section--linen">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Room questions</p>
+            <h2>Choosing a room</h2>
+          </div>
+          <FAQAccordion items={pickFaqs(roomsFaqIds)} />
+          <p className="section-cta-left">
+            <Link href="/faq" className="text-link">All hotel FAQs →</Link>
+          </p>
         </div>
       </section>
 

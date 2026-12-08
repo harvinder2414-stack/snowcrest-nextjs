@@ -15,18 +15,19 @@ import {
   DIRECTIONS_URL,
   BOOKING_ENGINE_URL,
 } from "@/lib/config";
+import { withSocial } from "@/lib/seo";
 
 // Search intent for this page: LOCATION — "hotel in Banikhet", "hotel near
 // Khajjiar", "how far from Mall Road". The homepage owns the broad
 // "mountain view hotel in Dalhousie" intent, so this page no longer uses that
 // phrase as its title/H1 (previous title: "Mountain View Hotel in Dalhousie").
 // See docs/SEO-CONVERSION-PLAN.md, section "Homepage vs /luxe-vista".
-export const metadata = {
+export const metadata = withSocial({
   title: { absolute: "Hotel in Banikhet near Dalhousie & Khajjiar | Luxe Vista" },
   description:
-    "Where Hotel Luxe Vista Dalhousie By Snow Crest is: Banikhet, about 7 km from Dalhousie Mall Road and 20–24 km from Khajjiar, at roughly 6,000 ft. Address, distances and how to get here.",
+    "Location of Hotel Luxe Vista Dalhousie By Snow Crest: Banikhet, 7 km from Dalhousie Mall Road and 20–24 km from Khajjiar. Address, distances and how to get here.",
   alternates: { canonical: "/luxe-vista" },
-};
+});
 
 // Answers reused word for word from lib/faqs.js, so the site never gives two
 // different answers to the same question.

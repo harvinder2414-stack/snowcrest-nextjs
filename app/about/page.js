@@ -4,12 +4,13 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactActions from "@/components/ContactActions";
 import Photo from "@/components/Photo";
 import { slot } from "@/lib/imageSlots";
+import { withSocial } from "@/lib/seo";
 
-export const metadata = {
-  title: "About Us — Hotel in Dalhousie, Himachal Pradesh",
-  description: "About Snow Crest and Luxe Vista, a hotel in Dalhousie, Himachal Pradesh, located in Banikhet.",
+export const metadata = withSocial({
+  title: "About Us — Hotel in Dalhousie",
+  description: "About Snow Crest and Hotel Luxe Vista Dalhousie By Snow Crest, a mountain view hotel in Banikhet near Dalhousie, Himachal Pradesh, and how we think about a stay.",
   alternates: { canonical: "/about" },
-};
+});
 
 export default function AboutPage() {
   return (

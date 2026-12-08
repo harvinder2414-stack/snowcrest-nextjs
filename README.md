@@ -216,3 +216,17 @@ One-time setup (add in Vercel -> Settings -> Environment Variables, then redeplo
 Rules to follow: never edit review text, keep the "View on Google / Tripadvisor"
 links, and keep Tripadvisor's own rating graphic where its rating is shown.
 Check each platform's current terms and pricing before going live.
+
+## SEO and AEO (search + AI answer engines)
+
+- **FAQs live in `lib/faqData.js`.** Write each answer direct-first (one clear
+  sentence), under about 60 words, in the words a traveller would use. The
+  `/faq` page groups them by topic and holds the site's FAQ markup; the
+  homepage, Rooms and Contact pages show a few of the same questions.
+  Add `id`s to `homeFaqIds`, `roomsFaqIds` or `bookingFaqIds` to show a question on those pages.
+- **Each question is marked up (FAQPage) on only one page** across the site. Don't copy hotel questions into other FAQ lists with markup.
+- **Facts in one place:** `lib/facts.js` (rooms, starting rate, category, quick facts). The FAQ page, the "Quick facts" box and `/llms.txt` all read from it. Update `FACTS_REVIEWED` when you re-check them.
+- **`/llms.txt`** is a plain-text summary for AI assistants; it is built automatically from the same facts.
+- **Per-page share tags:** wrap each page's metadata in `withSocial()` (`lib/seo.js`).
+- **Room pages** carry HotelRoom structured data (from `lib/rooms.js`).
+- Facts to keep truthful: the "4-star" category (`HOTEL_CATEGORY` in `lib/facts.js`), room count, rates, check-in/out times.

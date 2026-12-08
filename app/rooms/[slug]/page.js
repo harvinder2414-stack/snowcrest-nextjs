@@ -2,11 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import RoomVisual from "@/components/RoomVisual";
 import Photo from "@/components/Photo";
+import { withSocial } from "@/lib/seo";
 import ContactActions from "@/components/ContactActions";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
 import RoomViewTracker from "@/components/RoomViewTracker";
 import { rooms, getRoomBySlug, getRoomPhotos, stayLabels } from "@/lib/rooms";
 import { BOOKING_ENGINE_URL } from "@/lib/config";
+import { roomSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return rooms.map((room) => ({ slug: room.slug }));
@@ -16,14 +19,14 @@ export function generateMetadata({ params }) {
   const room = getRoomBySlug(params.slug);
   if (!room) return {};
   const [lead] = getRoomPhotos(room);
-  return {
+  return withSocial({
     title: room.h1,
     description: room.blurb,
     alternates: { canonical: `/rooms/${room.slug}` },
     openGraph: lead
       ? { images: [{ url: lead.src, width: lead.width, height: lead.height, alt: lead.alt }] }
       : undefined,
-  };
+  });
 }
 
 export default function RoomDetailPage({ params }) {
@@ -36,6 +39,7 @@ export default function RoomDetailPage({ params }) {
 
   return (
     <>
+      <JsonLd data={roomSchema(room, getRoomPhotos(room)[0])} />
       <RoomViewTracker slug={room.slug} name={room.name} />
 
       <section className="page-hero">

@@ -21,3 +21,5 @@ A shorter window that a lot of first-time visitors miss. Clear skies, cooler air
 ## Winter (December–February)
 
 Snowfall usually arrives by late December and can continue into February. Roads occasionally close temporarily after heavy snow, so winter visits reward a little flexibility in your plans. In exchange, you get a genuinely quiet hill town and, most years, snow on the ground.
+
+**Read next:** [Dalhousie & Khajjiar Complete Travel Guide](/blog/dalhousie-khajjiar-travel-guide), a full guide to places, the best time to visit and where to stay.

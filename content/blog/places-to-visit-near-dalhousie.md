@@ -25,3 +25,5 @@ Closer in than the others, both built around natural springs and easily combined
 ## Picking between them
 
 If you only have one day free for a trip outside Dalhousie, Khajjiar is the straightforward choice — it's the most complete experience in the shortest round trip. Kalatop and Dainkund Peak suit a second day, or a first day for visitors who'd rather avoid the busier meadow altogether.
+
+**Read next:** [Dalhousie & Khajjiar Complete Travel Guide](/blog/dalhousie-khajjiar-travel-guide), a full guide to places, the best time to visit and where to stay.

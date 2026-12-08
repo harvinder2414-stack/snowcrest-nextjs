@@ -8,30 +8,25 @@ import RoomCard from "@/components/RoomCard";
 import PostCard from "@/components/PostCard";
 import CtaBand from "@/components/CtaBand";
 import Photo from "@/components/Photo";
-import JsonLd from "@/components/JsonLd";
 import { rooms } from "@/lib/rooms";
 import { getAllPosts } from "@/lib/posts";
-import { faqs } from "@/lib/faqs";
+import { homeFaqs } from "@/lib/faqs";
 import { slot } from "@/lib/imageSlots";
-import { faqSchema } from "@/lib/schema";
 import { getReviews, REVALIDATE_SECONDS } from "@/lib/reviews";
 import { BOOKING_ENGINE_URL } from "@/lib/config";
+import { withSocial } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = withSocial({
   title: { absolute: "Hotel Luxe Vista Dalhousie By Snow Crest | Mountain View Hotel" },
   description:
-    "Stay at Hotel Luxe Vista Dalhousie By Snow Crest, a mountain view hotel in Banikhet near Dalhousie. Enjoy comfortable rooms, private balconies, mountain views and easy access to Dalhousie and Khajjiar.",
+    "Hotel Luxe Vista Dalhousie By Snow Crest: a mountain view hotel in Banikhet near Dalhousie. 27 rooms from ₹2,300, private balconies and easy access to Khajjiar.",
   alternates: { canonical: "/" },
-};
+});
 
-// FAQPage markup for the questions shown on this page (marked up once per
-// site). The homepage shows the top questions; all of them are on
-// /dalhousie-khajjiar-faq.
+// The homepage shows the top questions; the full list (with its FAQPage markup)
+// is on /faq, so each question is marked up only once across the site.
 // The page rebuilds about hourly so live reviews stay fresh.
 export const revalidate = REVALIDATE_SECONDS;
-
-const homeFaqs = faqs.slice(0, 6);
-const homeFaqSchema = faqSchema(homeFaqs);
 
 // Verified facilities only. Add or remove items here; the grid adjusts.
 const facilities = [
@@ -60,8 +55,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd data={homeFaqSchema} />
-
       {/* ---------- HERO ---------- */}
       <section className="hero">
         <div className="hero-media">
@@ -258,9 +251,10 @@ export default async function HomePage() {
             <p className="eyebrow">Questions</p>
             <h2>Frequently asked questions</h2>
           </div>
-          <FAQAccordion items={homeFaqs} />
+          <FAQAccordion items={homeFaqs} openFirst />
           <p className="section-cta-left">
-            <Link href="/dalhousie-khajjiar-faq" className="text-link">More Dalhousie &amp; Khajjiar travel FAQs →</Link>
+            <Link href="/faq" className="text-link">All hotel FAQs →</Link>{" "}
+            <Link href="/dalhousie-khajjiar-faq" className="text-link">Dalhousie &amp; Khajjiar travel FAQs →</Link>
           </p>
         </div>
       </section>

@@ -25,3 +25,5 @@ The nearest airport with regular flights is Gaggal, near Kangra — about 130–
 ## A general rule of thumb
 
 If you're coming by train, Pathankot is almost always the better connection than a longer rail journey elsewhere. If you're flying, compare Chandigarh and Gaggal on both flight options and the onward road time — the shorter flight route isn't always the shorter total journey.
+
+**Read next:** [Dalhousie & Khajjiar Complete Travel Guide](/blog/dalhousie-khajjiar-travel-guide), a full guide to places, the best time to visit and where to stay.

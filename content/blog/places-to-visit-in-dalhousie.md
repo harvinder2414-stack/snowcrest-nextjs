@@ -27,3 +27,5 @@ Short, easy walks a little outside the main town centre, both built around natur
 The highest point in the immediate area, and a popular sunrise or sunset spot on a clear day, with views extending toward the plains on one side and the higher Himalayan ranges on the other. It involves a short trek from the road, so it's worth checking conditions before heading up, especially outside summer.
 
 Most visitors cover Mall Road, one or both churches, and one of the shorter walks in a single day, saving Dainkund Peak and any day trips further out — Khajjiar among them — for a separate day.
+
+**Read next:** [Dalhousie & Khajjiar Complete Travel Guide](/blog/dalhousie-khajjiar-travel-guide), a full guide to places, the best time to visit and where to stay.

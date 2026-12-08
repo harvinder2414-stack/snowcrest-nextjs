@@ -9,8 +9,8 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <div className="footer-mark">
-              Luxe Vista
-              <span className="footer-mark-byline">by Snow Crest</span>
+              Hotel Luxe Vista
+              <span className="footer-mark-byline">Dalhousie By Snow Crest</span>
             </div>
             <p className="footer-tagline">Stay Worth Remembering</p>
             <p>
@@ -32,6 +32,7 @@ export default function Footer() {
                 <li><Link href="/luxe-vista">Location</Link></li>
                 <li><Link href="/offers">Offers</Link></li>
                 <li><Link href="/blog">Travel guide</Link></li>
+                <li><Link href="/faq">FAQs</Link></li>
                 <li><Link href="/dalhousie-khajjiar-faq">Dalhousie &amp; Khajjiar FAQs</Link></li>
                 <li><Link href="/about">About Us</Link></li>
                 <li><Link href="/contact">Contact</Link></li>

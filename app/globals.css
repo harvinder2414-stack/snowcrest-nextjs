@@ -130,9 +130,9 @@ h4 { font-size: 1rem; }
 .nav .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.5rem; }
 .nav-mark {
   display: flex; flex-direction: column; text-decoration: none; color: var(--charcoal);
-  font: 500 1.2rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase;
+  font: 500 1.02rem/1 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
 }
-.nav-mark-byline { margin-top: 0.25rem; font: 600 0.56rem/1 var(--font-body); letter-spacing: 0.24em; color: var(--gold-deep); }
+.nav-mark-byline { margin-top: 0.28rem; font: 600 0.5rem/1 var(--font-body); letter-spacing: 0.16em; color: var(--gold-deep); }
 .nav-links { display: none; }
 .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
 .nav-call { display: none; font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--text); white-space: nowrap; }
@@ -147,6 +147,8 @@ h4 { font-size: 1rem; }
 .nav-mobile a { padding: 0.7rem 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
 .nav-mobile a:last-child { border-bottom: 0; }
 @media (min-width: 900px) {
+  .nav-mark { font-size: 1.15rem; }
+  .nav-mark-byline { font-size: 0.56rem; letter-spacing: 0.2em; }
   .nav .container { height: 4.25rem; }
   .nav-links { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.75rem); }
   .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--muted); text-decoration: none; padding: 0.25rem 0; border-bottom: 1px solid transparent; }
@@ -344,6 +346,8 @@ h4 { font-size: 1rem; }
 .faq-item { border-top: 1px solid var(--line); }
 .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; cursor: pointer; list-style: none; font-weight: 600; font-size: 0.98rem; }
 .faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary h3 { margin: 0; font: 600 0.98rem/1.4 var(--font-body); letter-spacing: 0; }
+.faq-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; margin: -0.4rem 0 0.95rem; }
 .faq-icon { flex: none; width: 1.4rem; height: 1.4rem; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--gold-deep); font-size: 1rem; line-height: 1; transition: transform 0.2s; }
 .faq-item[open] .faq-icon { transform: rotate(45deg); }
 .faq-item p { margin: 0 0 0.95rem; max-width: 46rem; color: var(--muted); font-size: 0.95rem; }
@@ -427,7 +431,7 @@ h4 { font-size: 1rem; }
 .footer { background: var(--charcoal); color: var(--on-dark-muted); padding: clamp(2rem, 4.5vw, 3rem) 0 1rem; font-size: 0.9rem; }
 .footer-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
 .footer-mark { display: flex; flex-direction: column; font: 500 1.25rem/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: #fff; }
-.footer-mark-byline { margin-top: 0.3rem; font: 600 0.58rem/1 var(--font-body); letter-spacing: 0.24em; color: var(--gold); }
+.footer-mark-byline { margin-top: 0.3rem; font: 600 0.58rem/1 var(--font-body); letter-spacing: 0.18em; color: var(--gold); }
 .footer p { color: var(--on-dark-muted); }
 .footer-tagline { margin-top: 0.9rem; font: italic 400 1rem var(--font-display); color: var(--gold-soft); }
 .footer h4 { margin: 0 0 0.6rem; font: 600 0.68rem/1 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
@@ -493,3 +497,36 @@ h4 { font-size: 1rem; }
 .review-card figcaption { margin-top: auto; font-size: 0.8rem; color: var(--muted); }
 .review-card figcaption a { color: var(--gold-deep); }
 @media (min-width: 800px) { .review-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
+
+/* very narrow phones (360px): keep the full hotel name in the header without overflow */
+@media (max-width: 389px) {
+  .nav .container { gap: 0.5rem; }
+  .nav-mark { font-size: 0.88rem; letter-spacing: 0.02em; }
+  .nav-mark-byline { font-size: 0.45rem; letter-spacing: 0.08em; }
+  .nav-actions { gap: 0.35rem; }
+  .nav-book-btn { padding: 0 0.7rem; font-size: 0.76rem; }
+  .nav-toggle { padding: 0 0.6rem; font-size: 0.76rem; }
+}
+
+/* ---------- FAQ hub ---------- */
+.faq-toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+.faq-chip { padding: 0.45rem 0.9rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper); font-size: 0.82rem; font-weight: 600; text-decoration: none; color: var(--text); }
+.faq-chip:hover { border-color: var(--gold); color: var(--gold-deep); }
+.faq-chip--alt { border-style: dashed; color: var(--gold-deep); }
+.faq-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+.faq-group { scroll-margin-top: 5rem; }
+.faq-group + .faq-group { margin-top: clamp(1.5rem, 3.5vw, 2.5rem); }
+.faq-group h2 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); margin-bottom: 0.25rem; }
+.faq-group-intro { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.92rem; }
+.fact-box { padding: 1.15rem 1.25rem; background: var(--ivory); border: 1px solid var(--line); border-radius: var(--radius); }
+.fact-box h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.fact-box .facts > div { grid-template-columns: 6.5rem 1fr; padding: 0.5rem 0; font-size: 0.88rem; }
+.fact-box-note { margin: 0.75rem 0 0; font-size: 0.78rem; color: var(--muted); }
+@media (min-width: 980px) {
+  .faq-layout { grid-template-columns: minmax(0, 1fr) 20rem; }
+  .faq-side { position: sticky; top: 5.5rem; }
+}
+.fact-box .facts { grid-template-columns: minmax(0, 1fr); }
+.fact-box .facts dd { overflow-wrap: anywhere; }
+.post-body h2, .post-body h3 { scroll-margin-top: 5rem; }
+.post-body em { color: var(--muted); }

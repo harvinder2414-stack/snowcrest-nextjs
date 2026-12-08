@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/posts";
+import { withSocial } from "@/lib/seo";
 import ContactActions from "@/components/ContactActions";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
@@ -14,11 +15,12 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const post = getPostBySlug(params.slug);
   if (!post) return {};
-  return {
+  return withSocial({
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
-  };
+    openGraph: { type: "article", ...(post.date ? { publishedTime: post.date } : {}) },
+  });
 }
 
 export default function BlogPostPage({ params }) {

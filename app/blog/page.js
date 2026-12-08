@@ -1,12 +1,13 @@
 import { getAllPosts } from "@/lib/posts";
 import PostCard from "@/components/PostCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { withSocial } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = withSocial({
   title: "Dalhousie Travel Guide & Journal",
   description: "A Dalhousie travel guide — places to visit in Dalhousie, day trips, how to reach Dalhousie, and the best time to visit, from Hotel Luxe Vista Dalhousie By Snow Crest.",
   alternates: { canonical: "/blog" },
-};
+});
 
 export default function BlogIndexPage() {
   const posts = getAllPosts();

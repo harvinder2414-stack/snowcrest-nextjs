@@ -3,12 +3,13 @@ import ContactActions from "@/components/ContactActions";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Photo from "@/components/Photo";
 import { slot } from "@/lib/imageSlots";
+import { withSocial } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = withSocial({
   title: "Dalhousie Hotel Deals & Offers",
   description: "Current Dalhousie hotel deals and hotel booking offers at Hotel Luxe Vista Dalhousie By Snow Crest, Banikhet — message us on WhatsApp for the best available rate.",
   alternates: { canonical: "/offers" },
-};
+});
 
 export default function OffersPage() {
   return (

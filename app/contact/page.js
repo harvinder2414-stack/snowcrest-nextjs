@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { rooms } from "@/lib/rooms";
@@ -12,12 +13,15 @@ import {
   TEL_LINK,
   whatsappLink,
 } from "@/lib/config";
+import { withSocial } from "@/lib/seo";
+import FAQAccordion from "@/components/FAQAccordion";
+import { pickFaqs, bookingFaqIds } from "@/lib/faqData";
 
-export const metadata = {
+export const metadata = withSocial({
   title: "Dalhousie Hotel Booking",
   description: "Book your hotel in Dalhousie directly — check availability and send a booking request to Hotel Luxe Vista Dalhousie By Snow Crest, Banikhet.",
   alternates: { canonical: "/contact" },
-};
+});
 
 export default function ContactPage({ searchParams }) {
   // Room pages link here as /contact?room=<slug>; only accept slugs that exist.
@@ -169,6 +173,19 @@ export default function ContactPage({ searchParams }) {
               <p>Once confirmed, your room is held for your dates.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section section--linen">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Booking questions</p>
+            <h2>Before you book</h2>
+          </div>
+          <FAQAccordion items={pickFaqs(bookingFaqIds)} />
+          <p className="section-cta-left">
+            <Link href="/faq" className="text-link">All hotel FAQs →</Link>
+          </p>
         </div>
       </section>
     </>

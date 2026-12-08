@@ -30,10 +30,10 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Hotel Luxe Vista Dalhousie By Snow Crest | Mountain View Hotel",
-    template: "%s | Hotel Luxe Vista Dalhousie By Snow Crest",
+    template: "%s | Hotel Luxe Vista Dalhousie",
   },
   description:
-    "Stay at Hotel Luxe Vista Dalhousie By Snow Crest, a mountain view hotel in Banikhet near Dalhousie. Enjoy comfortable rooms, private balconies, mountain views and easy access to Dalhousie and Khajjiar.",
+    "Hotel Luxe Vista Dalhousie By Snow Crest: a mountain view hotel in Banikhet near Dalhousie. 27 rooms from ₹2,300, private balconies and easy access to Khajjiar.",
   robots: {
     index: true,
     follow: true,

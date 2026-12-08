@@ -24,8 +24,8 @@ export default function Navbar() {
     <header className="nav">
       <div className="container">
         <Link href="/" className="nav-mark" aria-label="Hotel Luxe Vista Dalhousie By Snow Crest, home">
-          Luxe Vista
-          <span className="nav-mark-byline">by Snow Crest</span>
+          Hotel Luxe Vista
+          <span className="nav-mark-byline">Dalhousie By Snow Crest</span>
         </Link>
 
         <nav className="nav-links" aria-label="Primary">

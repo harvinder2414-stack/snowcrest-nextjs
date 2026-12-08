@@ -5,13 +5,14 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { dalhousieFaqs, khajjiarFaqs } from "@/lib/destinationFaqs";
 import { faqSchema } from "@/lib/schema";
+import { withSocial } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = withSocial({
   title: "Dalhousie & Khajjiar Travel FAQs",
   description:
-    "Answers to common questions about Dalhousie and Khajjiar: best time to visit, how to reach, distances, places to see and day-trip planning, from Hotel Luxe Vista Dalhousie By Snow Crest in Banikhet.",
+    "Dalhousie & Khajjiar travel FAQs: best time to visit, how to reach, distances, places to see and day-trip planning, from Hotel Luxe Vista Dalhousie By Snow Crest.",
   alternates: { canonical: "/dalhousie-khajjiar-faq" },
-};
+});
 
 // These two hotel-distance questions are already marked up on the homepage
 // (same answer, slightly different wording), so they stay visible here but are
@@ -69,6 +70,10 @@ export default function DestinationFaqPage() {
             or the{" "}
             <Link href="/blog/how-to-reach-dalhousie" className="text-link">
               guide to reaching Dalhousie
+            </Link>
+            . For everything in one place, see the{" "}
+            <Link href="/blog/dalhousie-khajjiar-travel-guide" className="text-link">
+              complete Dalhousie &amp; Khajjiar travel guide
             </Link>
             .
           </p>

@@ -21,3 +21,5 @@ Summers (April–June) are mild and popular with visitors escaping the heat else
 ## What most visitors do
 
 Mall Road for a walk and the local shops, Panchpula and Satdhara for short nature walks, and a day trip to Khajjiar — often called the "Mini Switzerland of India" for its meadow — are the most common stops. St. John's Church and St. Francis Church are worth a look if you're interested in the town's colonial-era buildings.
+
+**Read next:** [Dalhousie & Khajjiar Complete Travel Guide](/blog/dalhousie-khajjiar-travel-guide), a full guide to places, the best time to visit and where to stay.
