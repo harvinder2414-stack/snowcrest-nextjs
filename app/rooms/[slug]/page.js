@@ -15,8 +15,9 @@ export function generateStaticParams() {
   return rooms.map((room) => ({ slug: room.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const room = getRoomBySlug(params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const room = getRoomBySlug(slug);
   if (!room) return {};
   const [lead] = getRoomPhotos(room);
   return withSocial({
@@ -29,8 +30,9 @@ export function generateMetadata({ params }) {
   });
 }
 
-export default function RoomDetailPage({ params }) {
-  const room = getRoomBySlug(params.slug);
+export default async function RoomDetailPage({ params }) {
+  const { slug } = await params;
+  const room = getRoomBySlug(slug);
   if (!room) notFound();
 
   const roomPhotos = getRoomPhotos(room);

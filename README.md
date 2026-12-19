@@ -230,3 +230,8 @@ Check each platform's current terms and pricing before going live.
 - **Per-page share tags:** wrap each page's metadata in `withSocial()` (`lib/seo.js`).
 - **Room pages** carry HotelRoom structured data (from `lib/rooms.js`).
 - Facts to keep truthful: the "4-star" category (`HOTEL_CATEGORY` in `lib/facts.js`), room count, rates, check-in/out times.
+
+## Security
+
+See `docs/SECURITY-CHECKLIST.md`: upgrading Next.js (the version in use is no longer supported), securing the accounts,
+how secrets are handled, what the site already protects against, and how to test the live site.

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { buildPostMarkdown, isValidSlug } from "@/lib/postFormat";
-import { adminConfig, isFullyConfigured, passwordOk, createRepoFile, NOT_CONFIGURED_MESSAGE } from "@/lib/adminGithub";
+import { adminConfig, isFullyConfigured, checkPassword, createRepoFile, NOT_CONFIGURED_MESSAGE } from "@/lib/adminGithub";
 
 // Publishes a journal post by saving content/blog/<slug>.md to the GitHub
 // repository. Vercel then rebuilds the site automatically.
@@ -20,15 +20,7 @@ function reply(status, body) {
 // Lets the admin page show which setup step is missing (never reveals values).
 export async function GET() {
   const cfg = adminConfig();
-  return reply(200, {
-    ok: true,
-    configured: isFullyConfigured(cfg),
-    missing: {
-      ADMIN_PASSWORD: !cfg.hasPassword,
-      GITHUB_TOKEN: !cfg.hasToken,
-      GITHUB_REPO: !cfg.hasRepo,
-    },
-  });
+  return reply(200, { ok: true, configured: isFullyConfigured(cfg) });
 }
 
 export async function POST(request) {
@@ -36,7 +28,11 @@ export async function POST(request) {
   if (!isFullyConfigured(cfg)) {
     return reply(503, { ok: false, error: NOT_CONFIGURED_MESSAGE });
   }
-  if (!(await passwordOk(request, cfg))) {
+  const auth = await checkPassword(request, cfg);
+  if (auth === "blocked") {
+    return reply(429, { ok: false, error: "Too many wrong attempts. Please wait 15 minutes and try again." });
+  }
+  if (auth !== "ok") {
     return reply(401, { ok: false, error: "Wrong password." });
   }
 

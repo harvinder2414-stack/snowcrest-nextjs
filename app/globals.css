@@ -530,3 +530,4 @@ h4 { font-size: 1rem; }
 .fact-box .facts dd { overflow-wrap: anywhere; }
 .post-body h2, .post-body h3 { scroll-margin-top: 5rem; }
 .post-body em { color: var(--muted); }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

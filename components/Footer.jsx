@@ -84,6 +84,7 @@ export default function Footer() {
           <span>© {new Date().getFullYear()} Hotel Luxe Vista Dalhousie By Snow Crest</span>
           <span>
             Banikhet, Dalhousie, Himachal Pradesh{" · "}
+            <Link href="/privacy-policy">Privacy policy</Link>{" · "}
             <Link href="/admin/blog" rel="nofollow" className="footer-team-link">Team login</Link>
           </span>
         </div>

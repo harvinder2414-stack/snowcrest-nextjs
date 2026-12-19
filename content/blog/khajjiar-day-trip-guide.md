@@ -23,3 +23,5 @@ Late morning to early afternoon tends to be the busiest window, especially on we
 Some visitors combine Khajjiar with Kalatop Wildlife Sanctuary, which sits along the same route, or continue further to Chamba town if they have a full day rather than half.
 
 **Read next:** [Dalhousie & Khajjiar Complete Travel Guide](/blog/dalhousie-khajjiar-travel-guide), a full guide to places, the best time to visit and where to stay.
+
+**Visiting in winter?** Read our [Khajjiar & Dalhousie snowfall guide](/blog/khajjiar-dalhousie-snowfall-guide) before you go.

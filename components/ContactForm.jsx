@@ -15,6 +15,7 @@ export default function ContactForm({ initialValues = {} }) {
     guests: initialValues.guests || "2",
     roomType: initialValues.roomType || rooms[0]?.slug || "",
     message: "",
+    website: "", // hidden spam trap: real visitors leave this empty
   });
   const [status, setStatus] = useState(null); // { type: 'ok' | 'error', text }
   const [submitting, setSubmitting] = useState(false);
@@ -80,6 +81,11 @@ export default function ContactForm({ initialValues = {} }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
+      <div className="hp-field" aria-hidden="true">
+        <label htmlFor="website">Leave this field empty</label>
+        <input id="website" type="text" tabIndex={-1} autoComplete="off" value={form.website} onChange={update("website")} />
+      </div>
+
       <div className="form-grid form-grid--2">
         <div className="field field-light">
           <label htmlFor="name">Full name</label>

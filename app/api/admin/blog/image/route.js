@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { slugify } from "@/lib/postFormat";
-import { adminConfig, isFullyConfigured, passwordOk, createRepoFile, NOT_CONFIGURED_MESSAGE } from "@/lib/adminGithub";
+import { adminConfig, isFullyConfigured, checkPassword, createRepoFile, NOT_CONFIGURED_MESSAGE } from "@/lib/adminGithub";
 
 // Saves a photo for a journal post to public/blog/ in the GitHub repository.
 // The admin page shrinks photos in the browser first, so files stay small.
@@ -24,7 +24,11 @@ export async function POST(request) {
   if (!isFullyConfigured(cfg)) {
     return reply(503, { ok: false, error: NOT_CONFIGURED_MESSAGE });
   }
-  if (!(await passwordOk(request, cfg))) {
+  const auth = await checkPassword(request, cfg);
+  if (auth === "blocked") {
+    return reply(429, { ok: false, error: "Too many wrong attempts. Please wait 15 minutes and try again." });
+  }
+  if (auth !== "ok") {
     return reply(401, { ok: false, error: "Wrong password." });
   }
 

@@ -172,15 +172,14 @@ export default function BlogAdminForm() {
   }
 
   const needsSetup = setup && setup.configured === false;
-  const missingNames = setup && setup.missing ? Object.keys(setup.missing).filter((k) => setup.missing[k]) : [];
 
   return (
     <form onSubmit={handlePublish} noValidate className="admin-form">
       {needsSetup && (
-        <div className="form-status form-status--error">
-          Publishing is not set up yet. Missing in Vercel: <strong>{missingNames.join(", ")}</strong>. Add them in Vercel
-          &rarr; Settings &rarr; Environment Variables and redeploy (steps are in the README). Until then, write the post
-          and use <strong>Download .md file</strong>.
+        <div className="form-status form-status--error" style={{ marginBottom: "1.25rem" }}>
+          Publishing is not set up yet. Add <strong>ADMIN_PASSWORD</strong>, <strong>GITHUB_TOKEN</strong> and{" "}
+          <strong>GITHUB_REPO</strong> in Vercel &rarr; Settings &rarr; Environment Variables and redeploy (steps are in
+          the README). Until then, write the post and use <strong>Download .md file</strong>.
         </div>
       )}
 

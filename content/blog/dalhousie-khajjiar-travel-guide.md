@@ -79,7 +79,7 @@ Autumn brings a different charm to the region. The weather becomes cooler, the s
 
 Winter is especially attractive to travellers who enjoy cold weather and hope to see snow. Temperatures can fall considerably, and snowfall is possible depending on weather conditions.
 
-One thing worth remembering: snowfall is never guaranteed on particular dates. If seeing snow is the main purpose of your trip, keep your travel plans flexible and check the latest weather and road updates.
+One thing worth remembering: snowfall is never guaranteed on particular dates. If seeing snow is the main purpose of your trip, keep your travel plans flexible and check the latest weather and road updates. For a full winter plan, read our [Khajjiar & Dalhousie snowfall guide](/blog/khajjiar-dalhousie-snowfall-guide).
 
 ## Places You Should Not Miss Around Dalhousie
 
