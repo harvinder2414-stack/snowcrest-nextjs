@@ -1,5 +1,7 @@
 import { getAllPosts } from "@/lib/posts";
 import PostCard from "@/components/PostCard";
+import JsonLd from "@/components/JsonLd";
+import { collectionSchema } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { withSocial } from "@/lib/seo";
 
@@ -14,6 +16,14 @@ export default function BlogIndexPage() {
 
   return (
     <>
+      <JsonLd
+        data={collectionSchema({
+          name: "Dalhousie & Khajjiar travel journal",
+          description: "Travel guides for Dalhousie and Khajjiar.",
+          path: "/blog",
+          items: posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })),
+        })}
+      />
       <section className="page-hero">
         <div className="container">
           <Breadcrumbs items={[{ name: "Travel guide", path: "/blog" }]} />

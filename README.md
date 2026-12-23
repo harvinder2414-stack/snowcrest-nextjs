@@ -235,3 +235,9 @@ Check each platform's current terms and pricing before going live.
 
 See `docs/SECURITY-CHECKLIST.md`: upgrading Next.js (the version in use is no longer supported), securing the accounts,
 how secrets are handled, what the site already protects against, and how to test the live site.
+
+## SEO, AEO and AI visibility
+
+What is built in and what you still need to do outside the website (Google Business Profile, Bing Webmaster Tools,
+Tripadvisor, listings, mentions on other sites, and a monthly AI-visibility check) is in `docs/AI-VISIBILITY.md`.
+Optional Vercel variable: `NEXT_PUBLIC_BING_VERIFICATION` (Bing Webmaster Tools code).

@@ -531,3 +531,4 @@ h4 { font-size: 1rem; }
 .post-body h2, .post-body h3 { scroll-margin-top: 5rem; }
 .post-body em { color: var(--muted); }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.post-byline { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--on-dark-muted); }

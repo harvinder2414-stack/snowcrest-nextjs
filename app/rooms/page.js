@@ -1,5 +1,7 @@
 import Link from "next/link";
 import RoomCard from "@/components/RoomCard";
+import JsonLd from "@/components/JsonLd";
+import { collectionSchema } from "@/lib/schema";
 import FAQAccordion from "@/components/FAQAccordion";
 import { pickFaqs, roomsFaqIds } from "@/lib/faqData";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -16,6 +18,14 @@ export const metadata = withSocial({
 export default function RoomsPage() {
   return (
     <>
+      <JsonLd
+        data={collectionSchema({
+          name: "Rooms at Hotel Luxe Vista Dalhousie By Snow Crest",
+          description: "The four room categories at the hotel.",
+          path: "/rooms",
+          items: rooms.map((r) => ({ name: r.name, path: `/rooms/${r.slug}` })),
+        })}
+      />
       <section className="page-hero">
         <div className="container">
           <Breadcrumbs items={[{ name: "Rooms", path: "/rooms" }]} />

@@ -3,6 +3,7 @@ import { getAllPosts } from "@/lib/posts";
 
 // Next.js serves this at /sitemap.xml automatically. SITE_URL is in lib/config.js.
 import { SITE_URL } from "@/lib/config";
+import { CONTENT_UPDATED } from "@/lib/facts";
 
 export default function sitemap() {
   const staticRoutes = [
@@ -22,21 +23,21 @@ export default function sitemap() {
     { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
   ].map((r) => ({
     url: `${SITE_URL}${r.path}`,
-    lastModified: new Date(),
+    lastModified: new Date(CONTENT_UPDATED),
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }));
 
   const roomRoutes = rooms.map((room) => ({
     url: `${SITE_URL}/rooms/${room.slug}`,
-    lastModified: new Date(),
+    lastModified: new Date(CONTENT_UPDATED),
     changeFrequency: "weekly",
     priority: 0.85,
   }));
 
   const postRoutes = getAllPosts().map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: post.date ? new Date(post.date) : new Date(),
+    lastModified: new Date(post.updated || post.date || CONTENT_UPDATED),
     changeFrequency: "monthly",
     priority: 0.6,
   }));

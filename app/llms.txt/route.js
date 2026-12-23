@@ -32,6 +32,8 @@ export function GET() {
     `- [Travel guide & journal](${SITE_URL}/blog)`,
     `- [Offers](${SITE_URL}/offers)`,
     `- [Contact & booking](${SITE_URL}/contact)`,
+    `- [Full reference for AI assistants](${SITE_URL}/llms-full.txt): every FAQ answer, room details and the journal index in one file`,
+    `- [Journal RSS feed](${SITE_URL}/feed.xml)`,
     "",
     "## Booking",
     `- Book direct online: ${BOOKING_ENGINE_URL}`,

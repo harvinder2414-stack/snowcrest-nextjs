@@ -52,6 +52,12 @@ export default async function BlogPostPage({ params }) {
             {post.readingMinutes > 1 ? ` · ${post.readingMinutes} min read` : ""}
           </p>
           <h1>{post.title}</h1>
+          <p className="post-byline">
+            By the Hotel Luxe Vista team
+            {post.updated
+              ? ` · Updated ${new Date(post.updated).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`
+              : ""}
+          </p>
         </div>
       </section>
 

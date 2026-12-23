@@ -5,7 +5,7 @@ import MobileActionBar from "@/components/MobileActionBar";
 import Analytics from "@/components/Analytics";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/config";
-import { hotelSchema } from "@/lib/schema";
+import { hotelSchema, websiteSchema } from "@/lib/schema";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -38,12 +38,23 @@ export const metadata = {
     index: true,
     follow: true,
     "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
   },
+  // New posts reach readers and crawlers through the journal feed.
+  alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: "Hotel Luxe Vista travel journal" }] } },
   // Google Search Console: set NEXT_PUBLIC_GSC_VERIFICATION to the code from
   // the "HTML tag" verification method (only needed if the domain is not
   // already verified by DNS).
-  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
-    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
+  // Bing Webmaster Tools (set NEXT_PUBLIC_BING_VERIFICATION) also covers Copilot and
+  // other Bing-powered answer engines.
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION || process.env.NEXT_PUBLIC_BING_VERIFICATION
+    ? {
+        verification: {
+          ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : {}),
+          ...(process.env.NEXT_PUBLIC_BING_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } } : {}),
+        },
+      }
     : {}),
   openGraph: {
     siteName: "Hotel Luxe Vista Dalhousie By Snow Crest",
@@ -66,9 +77,10 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="en-IN" className={`${fraunces.variable} ${manrope.variable}`}>
       <head>
         <JsonLd data={hotelSchema} />
+        <JsonLd data={websiteSchema} />
       </head>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
